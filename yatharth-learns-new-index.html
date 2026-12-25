@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1028">
+  <meta name="description" content="Yatharth Learns — bilingual learning resources for Class 9 and Class 10.">
+  <title>Yatharth Learns | Learn Smarter. Achieve More.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#111936;--navy:#0b1028;--purple:#8065ff;--blue:#55b8ff;--muted:#6d7692;--paper:#f6f7fc;--line:#e7e9f2;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+    body.loading{overflow:hidden}
+    h1,h2,h3,.brand{font-family:Outfit,sans-serif}
+    a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}
+    .container{width:min(1160px,90%);margin:auto}
+    /* PREMIUM LOADER */
+    #loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#22285b 0%,#101735 42%,#080d20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+    #loader::before,#loader::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+    #loader::before{width:330px;height:330px;top:-170px;right:-100px;background:#6652ed33}
+    #loader::after{width:300px;height:300px;bottom:-180px;left:-100px;background:#36a9ff22}
+    #loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-content{position:relative;z-index:1;width:min(440px,86vw);text-align:center}
+    .loader-mark{width:76px;height:76px;margin:0 auto 20px;border:1px solid #a99bff88;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#7664ff,#318edb);box-shadow:0 0 48px #7867ff66,inset 0 1px #ffffff66;font:800 29px Outfit,sans-serif;letter-spacing:-2px}
+    .loader-brand{font:800 clamp(22px,5vw,29px) Outfit,sans-serif;letter-spacing:1.2px}
+    .loader-brand span{color:#a99aff}
+    .loader-tagline{margin-top:8px;color:#c7d1ed;font-size:13px;letter-spacing:.4px}
+    .loader-divider{width:48px;height:3px;margin:23px auto;background:linear-gradient(90deg,#8c72ff,#55c8ff);border-radius:10px}
+    .loader-status{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#dce4ff;font-size:12px}
+    #loaderPercent{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+    .loader-track{height:7px;background:#ffffff20;border:1px solid #ffffff18;border-radius:20px;overflow:hidden}
+    #loaderBar{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#8065ff,#59c8ff);box-shadow:0 0 18px #65aaffaa;transition:width .22s ease}
+    .loader-foot{margin-top:22px;color:#8290b9;font-size:9px;letter-spacing:2.2px;font-weight:800}
+    /* NAV */
+    header{position:sticky;top:0;z-index:1000;background:#0d1430f5;color:#fff;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
+    .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.8px}.brand span{color:#a99aff}
+    .nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:13px;color:#d9def2;transition:.2s}.nav-links a:hover{color:#b8aaff}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:12px 18px;font-weight:800;font-size:13px}
+    .nav-cta,.btn-primary{color:#fff;background:linear-gradient(120deg,#8065ff,#438ff0);box-shadow:0 9px 24px #6558e533}
+    .menu-btn{display:none;background:none;color:#fff;font-size:25px}
+    /* HERO */
+    .hero{position:relative;overflow:hidden;padding:100px 0 88px;color:#fff;background:linear-gradient(125deg,#0c1330 0%,#1c2858 58%,#40378b 100%)}
+    .hero:before{content:"";position:absolute;width:430px;height:430px;right:-160px;top:-200px;border-radius:50%;background:#8970ff2b;filter:blur(5px)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #ffffff25;border-radius:30px;background:#ffffff12;color:#e1dcff;font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:22px}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#6ce2b1;box-shadow:0 0 0 5px #6ce2b122}
+    .hero h1{font-size:clamp(42px,6vw,68px);line-height:1.06;letter-spacing:-2px;margin-bottom:20px}
+    .gradient{background:linear-gradient(90deg,#b4a5ff,#71d1ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{max-width:570px;color:#c6cce3;line-height:1.8;font-size:15px;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}.btn{padding:14px 20px;transition:transform .2s}.btn:hover{transform:translateY(-3px)}
+    .btn-outline{border:1px solid #ffffff45;color:#fff;background:#ffffff0c}
+    .hero-card{max-width:410px;margin:auto;padding:26px;border:1px solid #ffffff30;border-radius:25px;background:linear-gradient(145deg,#ffffff22,#ffffff0b);box-shadow:0 25px 75px #0004;backdrop-filter:blur(16px);transform:rotate(1deg)}
+    .hero-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.hero-emoji{font-size:34px}.live{font-size:10px;color:#8df0c8;background:#1b5149;padding:7px 10px;border-radius:20px}
+    .hero-card h3{font-size:23px;margin-bottom:8px}.hero-card p{color:#c7cce2;font-size:12px;line-height:1.7}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}.stat{background:#ffffff12;padding:13px;border-radius:12px}.stat strong{display:block;font:700 21px Outfit}.stat small{font-size:10px;color:#c4cbe2}
+    /* COMMON */
+    .trust{background:#fff;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:24px 0}.trust-item{text-align:center}.trust-item strong{display:block;font:800 23px Outfit;color:#252d5c}.trust-item span{font-size:11px;color:var(--muted)}
+    .section{padding:82px 0}.section-white{background:#fff}.section-soft{background:#eff1fa}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 40px}.kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--purple);margin-bottom:11px}.section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1px;margin-bottom:12px}.section-head p{font-size:13px;color:var(--muted);line-height:1.8}
+    /* CLASS */
+    .class-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.class-card{position:relative;overflow:hidden;min-height:235px;padding:30px;border-radius:20px;color:#fff;box-shadow:0 15px 40px #1d28551a;transition:.25s}.class-card:hover{transform:translateY(-5px)}
+    .class-nine{background:linear-gradient(125deg,#365fd2,#754de9)}.class-ten{background:linear-gradient(125deg,#087f91,#20a98c)}
+    .tag{display:inline-block;padding:7px 11px;background:#ffffff24;border-radius:25px;font-size:10px;font-weight:700}.class-card h3{font-size:34px;margin:18px 0 8px}.class-card p{max-width:340px;color:#f0f2ff;font-size:12px;line-height:1.7}.class-card a{display:inline-block;margin-top:18px;padding:10px 14px;border-radius:8px;background:#fff;color:#283568;font-size:11px;font-weight:800}.class-art{position:absolute;right:22px;bottom:5px;font-size:86px;opacity:.18}
+    /* SUBJECTS / RESOURCES */
+    .subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.subject,.resource,.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;transition:.2s}.subject:hover,.resource:hover,.feature:hover{transform:translateY(-4px);box-shadow:0 14px 38px #1b285015;border-color:#cec6ff}
+    .subject-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#f0edff;font-size:22px;margin-bottom:14px}.subject h3,.resource h3,.feature h3{font-size:16px;margin-bottom:7px}.subject p,.resource p,.feature p{font-size:12px;color:var(--muted);line-height:1.7}
+    .search{max-width:560px;margin:0 auto 26px}.search input{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none;font-size:13px}.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8065ff18}
+    .resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.resource .r-icon{font-size:27px;margin-bottom:12px}.resource a{display:inline-block;margin-top:13px;color:#7058ed;font-size:11px;font-weight:800}.no-results{display:none;grid-column:1/-1;text-align:center;color:var(--muted);padding:20px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature-icon{font-size:25px;margin-bottom:12px}
+    /* QUIZ */
+    .quiz{max-width:680px;margin:auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 14px 40px #1b285015}.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#7058ed;font-size:10px;font-weight:800;margin-bottom:20px}.quiz h3{font-size:20px;margin-bottom:16px}.option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#f8f9fd;color:var(--ink);font-size:13px}.option:hover{border-color:#9b8aff;background:#f2efff}.option:disabled{cursor:default}.option.correct{background:#e8f8ef;border-color:#48b77d}.option.wrong{background:#fff0f0;border-color:#e47b7b}#quizResult{font-size:13px;font-weight:700;margin-top:14px}.reset{display:none;margin-top:14px;padding:11px 17px;border-radius:9px;background:#7058ed;color:white;font-weight:700;font-size:12px}
+    /* ABOUT / FAQ / FOOTER */
+    .about-box{max-width:850px;margin:auto;padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff}.about-box p{color:var(--muted);font-size:13px;line-height:1.9;margin-top:12px}
+    .faq{max-width:760px;margin:auto}.faq details{padding:18px 20px;margin-bottom:11px;background:#fff;border:1px solid var(--line);border-radius:11px}.faq summary{cursor:pointer;font-size:13px;font-weight:700}.faq details p{margin-top:11px;color:var(--muted);font-size:12px;line-height:1.8}
+    .cta{padding:50px 25px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(120deg,#171d43,#5140ad)}.cta h2{font-size:clamp(27px,4vw,39px);margin-bottom:10px}.cta p{font-size:13px;color:#d6d8ed;margin-bottom:20px}
+    footer{padding:50px 0 20px;background:#0b1028;color:#fff}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footer-about p{max-width:370px;color:#aeb6d2;font-size:12px;line-height:1.8;margin-top:13px}.footer-col h3{font-size:14px;margin-bottom:14px}.footer-col a{display:block;color:#aeb6d2;font-size:12px;margin:10px 0}.footer-col a:hover{color:#fff}.copyright{text-align:center;border-top:1px solid #ffffff1c;margin-top:35px;padding-top:18px;color:#8993b4;font-size:10px}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-card{width:min(100%,420px)}.resource-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.menu-btn{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:74px;left:0;width:100%;padding:20px 5%;background:#0d1430;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid #ffffff18}.nav-links.open{display:flex}.hero{padding:70px 0}.hero h1{letter-spacing:-1px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:22px}.class-grid,.subject-grid,.feature-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}.section{padding:60px 0}.footer-grid{grid-template-columns:1fr}.quiz{padding:21px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body class="loading">
+  <div id="loader" role="status" aria-label="Loading Yatharth Learns">
+    <div class="loader-content">
+      <div class="loader-mark">YL</div>
+      <div class="loader-brand">YATHARTH <span>LEARNS</span></div>
+      <p class="loader-tagline">Learn Smarter. Achieve More.</p>
+      <div class="loader-divider"></div>
+      <div class="loader-status"><span id="loaderStatus">Preparing your learning space</span><span id="loaderPercent">0%</span></div>
+      <div class="loader-track"><span id="loaderBar"></span></div>
+      <p class="loader-foot">YOUR SMART LEARNING DESTINATION</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">YATHARTH<span> LEARNS.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="#classes">Start Learning ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> YOUR SMART LEARNING DESTINATION</div>
+          <h1>Learn Smarter.<br><span class="gradient">Achieve More.</span></h1>
+          <p class="hero-copy">Welcome to Yatharth Learns — a modern learning space for Class 9 and Class 10. Explore study resources, strengthen concepts and practise at your own pace in Hindi and English.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#classes">Explore Classes ↗</a><a class="btn btn-outline" href="#resources">Explore Resources</a></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span class="hero-emoji">🎓</span><span class="live">● LEARN EVERY DAY</span></div>
+          <h3>Your Learning Space</h3><p>Small steps today. Big achievements tomorrow.</p>
+          <div class="stats"><div class="stat"><strong>09–10</strong><small>Target Classes</small></div><div class="stat"><strong>Hindi + English</strong><small>Learning Languages</small></div><div class="stat"><strong>6+</strong><small>Subject Areas</small></div><div class="stat"><strong>24/7</strong><small>Learn at Your Pace</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust"><div class="container trust-grid">
+      <div class="trust-item"><strong>2</strong><span>Target Classes</span></div><div class="trust-item"><strong>6+</strong><span>Subject Areas</span></div><div class="trust-item"><strong>2</strong><span>Languages</span></div><div class="trust-item"><strong>Anytime</strong><span>Learn at Your Pace</span></div>
+    </div></div>
+
+    <section class="section" id="classes"><div class="container">
+      <div class="section-head"><div class="kicker">SELECT YOUR CLASS</div><h2>Your Classroom, Your Future</h2><p>Choose your class and explore learning resources made to support your studies.</p></div>
+      <div class="class-grid">
+        <article class="class-card class-nine"><span class="tag">FOUNDATION & CONCEPTS</span><h3>Class 09</h3><p>Build strong concepts with chapter-wise learning material and practice resources.</p><a href="#resources">Explore Class 9 →</a><span class="class-art">📘</span></article>
+        <article class="class-card class-ten"><span class="tag">BOARD PREPARATION</span><h3>Class 10</h3><p>Prepare with focused revision, important topics and exam practice resources.</p><a href="#resources">Explore Class 10 →</a><span class="class-art">🎯</span></article>
+      </div>
+    </div></section>
+
+    <section class="section section-white" id="subjects"><div class="container">
+      <div class="section-head"><div class="kicker">LEARN EVERY SUBJECT</div><h2>Explore Your Subjects</h2><p>Understand concepts and strengthen your knowledge, one subject at a time.</p></div>
+      <div class="subject-grid">
+        <article class="subject"><div class="subject-icon">📐</div><h3>Mathematics</h3><p>Formulas, concepts, solved examples and practice.</p></article>
+        <article class="subject"><div class="subject-icon">🔬</div><h3>Science</h3><p>Explore Physics, Chemistry and Biology concepts.</p></article>
+        <article class="subject"><div class="subject-icon">📚</div><h3>English</h3><p>Grammar, literature, vocabulary and writing.</p></article>
+        <article class="subject"><div class="subject-icon">🌍</div><h3>Social Science</h3><p>History, Geography, Civics and Economics.</p></article>
+        <article class="subject"><div class="subject-icon">🇮🇳</div><h3>Hindi</h3><p>व्याकरण, साहित्य और लेखन कौशल।</p></article>
+        <article class="subject"><div class="subject-icon">💻</div><h3>Computer</h3><p>Digital literacy and computer fundamentals.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section section-soft" id="resources"><div class="container">
+      <div class="section-head"><div class="kicker">YOUR STUDY TOOLKIT</div><h2>Everything You Need to Learn</h2><p>Search the study resource categories available on this homepage.</p></div>
+      <div class="search"><input id="resourceSearch" type="search" placeholder="Search notes, tests, PDFs, videos..." aria-label="Search resources"></div>
+      <div class="resource-grid" id="resourceGrid">
+        <article class="resource" data-search="notes study chapter revision"><div class="r-icon">📖</div><h3>Study Notes</h3><p>Chapter-wise notes and revision material.</p><a href="#classes">Explore Classes →</a></article>
+        <article class="resource" data-search="practice questions worksheet"><div class="r-icon">✍️</div><h3>Practice Questions</h3><p>Improve your understanding with practice.</p><a href="#quiz">Try Sample Quiz →</a></article>
+        <article class="resource" data-search="pdf download worksheets"><div class="r-icon">📄</div><h3>PDF Library</h3><p>A place to organise downloadable study material.</p><a href="#classes">Choose Class →</a></article>
+        <article class="resource" data-search="online test exam quiz"><div class="r-icon">🎯</div><h3>Online Tests</h3><p>Check your knowledge with quizzes.</p><a href="#quiz">Start Sample Quiz →</a></article>
+        <article class="resource" data-search="video lessons learning"><div class="r-icon">🎬</div><h3>Video Lessons</h3><p>Learn concepts through video lessons.</p><a href="#subjects">Explore Subjects →</a></article>
+        <article class="resource" data-search="important questions exam preparation"><div class="r-icon">⭐</div><h3>Important Questions</h3><p>Revise key topics and questions.</p><a href="#classes">Choose Class →</a></article>
+        <article class="resource" data-search="bilingual hindi english language"><div class="r-icon">🌐</div><h3>Hindi & English</h3><p>Learning support in two languages.</p><a href="#subjects">Choose Subject →</a></article>
+        <article class="resource" data-search="study routine learning tips"><div class="r-icon">📊</div><h3>Study Guidance</h3><p>Build a consistent and organised study routine.</p><a href="#features">Explore Features →</a></article>
+        <p class="no-results" id="noResults">No matching resources found. Try another search.</p>
+      </div>
+    </div></section>
+
+    <section class="section" id="features"><div class="container">
+      <div class="section-head"><div class="kicker">WHY YATHARTH LEARNS</div><h2>A Better Way to Learn</h2><p>A clean and organised space to make your learning journey easier.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">📱</div><h3>Learn Anywhere</h3><p>Responsive design for mobile, tablet and desktop screens.</p></article>
+        <article class="feature"><div class="feature-icon">🌐</div><h3>Bilingual Learning</h3><p>Study support in Hindi and English.</p></article>
+        <article class="feature"><div class="feature-icon">🧠</div><h3>Practice & Revise</h3><p>Use quizzes and revision resources to strengthen concepts.</p></article>
+        <article class="feature"><div class="feature-icon">📚</div><h3>Organised Subjects</h3><p>Find learning material by class and subject.</p></article>
+        <article class="feature"><div class="feature-icon">🎯</div><h3>Focused Learning</h3><p>Keep your studies organised and goal-oriented.</p></article>
+        <article class="feature"><div class="feature-icon">✨</div><h3>Simple Experience</h3><p>Easy navigation and a distraction-free layout.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section section-soft" id="quiz"><div class="container">
+      <div class="section-head"><div class="kicker">TEST YOUR KNOWLEDGE</div><h2>Quick Knowledge Check</h2><p>Try this sample question and check your answer.</p></div>
+      <div class="quiz"><div class="quiz-top"><span>SCIENCE • SAMPLE QUIZ</span><span>QUESTION 1 / 1</span></div><h3>What is the chemical formula of water?</h3>
+        <button class="option" data-answer="wrong">A. CO₂</button><button class="option" data-answer="correct">B. H₂O</button><button class="option" data-answer="wrong">C. O₂</button><button class="option" data-answer="wrong">D. NaCl</button>
+        <p id="quizResult" aria-live="polite"></p><button class="reset" id="resetQuiz">Try Again ↻</button>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="container"><div class="cta"><h2>Your Future Starts With Learning.</h2><p>Stay curious. Practise consistently. Keep moving forward.</p><a href="#classes" class="btn btn-primary">Start Your Journey ↗</a></div></div></section>
+
+    <section class="section section-white" id="about"><div class="container">
+      <div class="section-head"><div class="kicker">WHO WE ARE</div><h2>About Yatharth Learns</h2><p>A learning space created to make school learning easier to explore.</p></div>
+      <div class="about-box"><p><strong>Yatharth Learns</strong> is a modern learning platform designed to make education simple, accessible and effective for students.</p><p>We aim to organise study notes, learning resources, practice questions and educational support for Class 9 and Class 10 students.</p><p>Our goal is to support learning in both Hindi and English and help students build strong concepts step by step.</p></div>
+    </div></section>
+
+    <section class="section" id="faq"><div class="container">
+      <div class="section-head"><div class="kicker">HAVE QUESTIONS?</div><h2>Frequently Asked Questions</h2><p>Some quick answers about Yatharth Learns.</p></div>
+      <div class="faq">
+        <details><summary>Which classes does Yatharth Learns support?</summary><p>This homepage is designed for students of Class 9 and Class 10.</p></details>
+        <details><summary>Are resources available in Hindi and English?</summary><p>The platform is planned to support learning resources in both Hindi and English.</p></details>
+        <details><summary>Can I use this website on my mobile?</summary><p>Yes. The website layout adapts to mobile, tablet and desktop screens.</p></details>
+        <details><summary>Are all PDFs and tests available right now?</summary><p>This homepage includes sample sections. Real chapter notes, PDF files and a full test system need to be added and connected separately.</p></details>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">
+    <div class="footer-grid">
+      <div class="footer-about"><a href="#home" class="brand">YATHARTH<span> LEARNS.</span></a><p>A learning space for curious minds. Explore, practise and grow with Yatharth Learns.</p></div>
+      <div class="footer-col"><h3>Explore</h3><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a></div>
+      <div class="footer-col"><h3>Learn</h3><a href="#features">Our Features</a><a href="#about">About Us</a><a href="#faq">FAQs</a><a href="#home">Back to Top ↑</a></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> Yatharth Learns. All rights reserved.</div>
+  </div></footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuBtn.textContent = opened ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(opened));
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.textContent = "☰";
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    // Resource search
+    const searchInput = document.getElementById("resourceSearch");
+    const resourceCards = [...document.querySelectorAll(".resource")];
+    const noResults = document.getElementById("noResults");
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase().trim();
+      let visible = 0;
+      resourceCards.forEach(card => {
+        const matches = (card.innerText + " " + (card.dataset.search || "")).toLowerCase().includes(query);
+        card.style.display = matches ? "" : "none";
+        if (matches) visible++;
+      });
+      noResults.style.display = visible ? "none" : "block";
+    });
+
+    // Sample quiz
+    const options = [...document.querySelectorAll(".option")];
+    const quizResult = document.getElementById("quizResult");
+    const resetQuiz = document.getElementById("resetQuiz");
+    options.forEach(option => option.addEventListener("click", () => {
+      options.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.answer === "correct") btn.classList.add("correct");
+      });
+      if (option.dataset.answer === "correct") {
+        quizResult.textContent = "✓ Correct answer! Excellent work.";
+        quizResult.style.color = "#15945b";
+      } else {
+        option.classList.add("wrong");
+        quizResult.textContent = "Not quite! The correct answer is H₂O.";
+        quizResult.style.color = "#d34c4c";
+      }
+      resetQuiz.style.display = "inline-block";
+    }));
+    resetQuiz.addEventListener("click", () => {
+      options.forEach(btn => { btn.disabled = false; btn.classList.remove("correct", "wrong"); });
+      quizResult.textContent = "";
+      resetQuiz.style.display = "none";
+    });
+
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Premium loader: progress is visual; page is revealed when assets load.
+    (() => {
+      const loader = document.getElementById("loader");
+      const bar = document.getElementById("loaderBar");
+      const percent = document.getElementById("loaderPercent");
+      const status = document.getElementById("loaderStatus");
+      let progress = 0;
+      let finished = false;
+      let progressTimer;
+
+      function setProgress(value, message) {
+        progress = Math.min(100, value);
+        bar.style.width = progress + "%";
+        percent.textContent = progress + "%";
+        if (message) status.textContent = message;
+      }
+      function hideLoader() {
+        if (finished) return;
+        finished = true;
+        clearInterval(progressTimer);
+        setProgress(100, "Your learning space is ready");
+        window.setTimeout(() => {
+          loader.classList.add("is-hidden");
+          document.body.classList.remove("loading");
+          window.setTimeout(() => loader.remove(), 650);
+        }, 220);
+      }
+
+      progressTimer = window.setInterval(() => {
+        if (progress < 35) setProgress(progress + 5, "Preparing your learning space");
+        else if (progress < 70) setProgress(progress + 2, "Loading study sections");
+        else if (progress < 92) setProgress(progress + 1, "Almost ready");
+      }, 90);
+
+      if (document.readyState === "complete") {
+        hideLoader();
+      } else {
+        window.addEventListener("load", hideLoader, { once: true });
+      }
+      // Safety fallback: never leave the screen covering the website indefinitely.
+      window.setTimeout(hideLoader, 7000);
+    })();
+  </script>
+</body>
+</html>
