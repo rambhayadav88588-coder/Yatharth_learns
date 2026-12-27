@@ -270,47 +270,63 @@
     // Current year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Premium loader: progress is visual; page is revealed when assets load.
+    // Premium loader: keep the branded intro visible for at least 2.2 seconds.
     (() => {
       const loader = document.getElementById("loader");
       const bar = document.getElementById("loaderBar");
       const percent = document.getElementById("loaderPercent");
       const status = document.getElementById("loaderStatus");
+      const MINIMUM_DISPLAY = 2200;
+      const MAXIMUM_WAIT = 8000;
+      const startedAt = Date.now();
       let progress = 0;
+      let pageReady = document.readyState === "complete";
       let finished = false;
       let progressTimer;
 
       function setProgress(value, message) {
         progress = Math.min(100, value);
         bar.style.width = progress + "%";
-        percent.textContent = progress + "%";
+        percent.textContent = Math.round(progress) + "%";
         if (message) status.textContent = message;
       }
-      function hideLoader() {
-        if (finished) return;
-        finished = true;
-        clearInterval(progressTimer);
-        setProgress(100, "Your learning space is ready");
+
+      function finishWhenReady() {
+        if (finished || !pageReady) return;
+        const remaining = Math.max(0, MINIMUM_DISPLAY - (Date.now() - startedAt));
         window.setTimeout(() => {
-          loader.classList.add("is-hidden");
-          document.body.classList.remove("loading");
-          window.setTimeout(() => loader.remove(), 650);
-        }, 220);
+          if (finished) return;
+          finished = true;
+          clearInterval(progressTimer);
+          setProgress(100, "Your learning space is ready");
+          window.setTimeout(() => {
+            loader.classList.add("is-hidden");
+            document.body.classList.remove("loading");
+            window.setTimeout(() => loader.remove(), 650);
+          }, 260);
+        }, remaining);
       }
 
       progressTimer = window.setInterval(() => {
-        if (progress < 35) setProgress(progress + 5, "Preparing your learning space");
-        else if (progress < 70) setProgress(progress + 2, "Loading study sections");
-        else if (progress < 92) setProgress(progress + 1, "Almost ready");
-      }, 90);
+        if (progress < 35) setProgress(Math.min(35, progress + 2), "Preparing your learning space");
+        else if (progress < 68) setProgress(Math.min(68, progress + 1), "Loading study sections");
+        else if (progress < 90) setProgress(Math.min(90, progress + 0.5), "Almost ready");
+      }, 65);
 
-      if (document.readyState === "complete") {
-        hideLoader();
+      if (!pageReady) {
+        window.addEventListener("load", () => {
+          pageReady = true;
+          finishWhenReady();
+        }, { once: true });
       } else {
-        window.addEventListener("load", hideLoader, { once: true });
+        finishWhenReady();
       }
-      // Safety fallback: never leave the screen covering the website indefinitely.
-      window.setTimeout(hideLoader, 7000);
+
+      // Safety fallback for slow or blocked assets.
+      window.setTimeout(() => {
+        pageReady = true;
+        finishWhenReady();
+      }, MAXIMUM_WAIT);
     })();
   </script>
 </body>
