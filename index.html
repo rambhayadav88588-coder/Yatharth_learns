@@ -243,7 +243,7 @@
         <article class="library-card" data-subject="hindi"><div class="subject-icon">🇮🇳</div><h3>Hindi / हिंदी</h3><p>हिंदी साहित्य और व्याकरण के लिए पाठ्यपुस्तकें।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
         <article class="library-card" data-subject="all"><div class="subject-icon">📱</div><h3>ePathshala Digital Library</h3><p>NCERT की डिजिटल किताबें और अन्य शिक्षण सामग्री।</p><a href="https://epathshala.nic.in/" target="_blank" rel="noopener">Open ePathshala ↗</a></article>
       </div>
-      <p class="notice">ध्यान दें: इस समय वेबसाइट में अलग से लिखे हुए chapter-wise notes/PDF upload नहीं हैं। ये बटन आधिकारिक NCERT और ePathshala किताबों तक ले जाते हैं; अपने बनाए हुए नोट्स और PDFs बाद में यहाँ जोड़े जा सकते हैं।</p>
+      <p class="notice" id="libraryClassHint">ध्यान दें: इस समय वेबसाइट में अलग से लिखे हुए chapter-wise notes/PDF upload नहीं हैं। ये बटन आधिकारिक NCERT और ePathshala किताबों तक ले जाते हैं; अपने बनाए हुए नोट्स और PDFs बाद में यहाँ जोड़े जा सकते हैं।</p>
     </div></section>
 
     <section class="section section-white" id="papers"><div class="container">
@@ -341,7 +341,7 @@
         card.style.display=(subject==="all"||card.dataset.subject===subject||card.dataset.subject==="all")?"":"none";
       });
     }
-    libraryClass.addEventListener("change",filterLibrary);
+    libraryClass.addEventListener("change",()=>{document.getElementById("libraryClassHint").textContent="आपने Class "+libraryClass.value+" चुनी है। NCERT Books खोलने के बाद उसी कक्षा की किताब चुनें। अलग-अलग कक्षा के अनुसार किताब चुनना NCERT पोर्टल पर होगा।";});
     librarySubject.addEventListener("change",filterLibrary);
 
     // Resource search
