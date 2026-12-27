@@ -87,6 +87,25 @@
     .search{max-width:560px;margin:0 auto 26px}.search input{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:11px;background:#fff;outline:none;font-size:13px}.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8065ff18}
     .resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.resource .r-icon{font-size:27px;margin-bottom:12px}.resource a{display:inline-block;margin-top:13px;color:#7058ed;font-size:11px;font-weight:800}.no-results{display:none;grid-column:1/-1;text-align:center;color:var(--muted);padding:20px}
     .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature-icon{font-size:25px;margin-bottom:12px}
+    /* QUESTION BANK */
+    .qb-wrap{max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 50px #1b285012}
+    .qb-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+    .qb-field label{display:block;font-size:11px;font-weight:800;color:#58617e;margin:0 0 7px}
+    .qb-field select{width:100%;padding:13px 12px;border:1px solid #dfe3f0;border-radius:11px;background:#f9faff;color:#182143;outline:none}
+    .qb-field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8065ff18}
+    .qb-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .qb-start,.qb-next,.qb-restart{border:0;border-radius:11px;padding:13px 19px;background:linear-gradient(120deg,#8065ff,#438ff0);color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 22px #6558e52b}
+    .qb-start:disabled{opacity:.45;cursor:not-allowed}
+    .qb-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+    .qb-stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#6756cf;font-size:11px;font-weight:800;margin:20px 0 12px}
+    .qb-progress{height:7px;border-radius:20px;background:#eceefa;overflow:hidden;margin-bottom:22px}.qb-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8065ff,#55b8ff);transition:width .25s}
+    .qb-question{font:700 19px/1.55 Outfit,sans-serif;color:#172044;margin:10px 0 18px}
+    .qb-option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid #e4e7f1;border-radius:11px;background:#fafbff;color:#202847;font-size:13px;line-height:1.5}
+    .qb-option:hover:not(:disabled){border-color:#9b8aff;background:#f4f1ff}
+    .qb-option.correct{background:#e9f8ef;border-color:#48b77d}.qb-option.wrong{background:#fff0f0;border-color:#e47b7b}
+    .qb-feedback{min-height:26px;margin:14px 0;color:#53607e;font-size:12px;line-height:1.7}
+    .qb-result{text-align:center;padding:20px;border-radius:15px;background:#f4f2ff}.qb-result strong{display:block;font:800 34px Outfit;color:#6554d8;margin:8px}
+    @media(max-width:650px){.qb-filters{grid-template-columns:1fr}.qb-question{font-size:17px}}
     /* QUIZ */
     .quiz{max-width:680px;margin:auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 14px 40px #1b285015}.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#7058ed;font-size:10px;font-weight:800;margin-bottom:20px}.quiz h3{font-size:20px;margin-bottom:16px}.option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#f8f9fd;color:var(--ink);font-size:13px}.option:hover{border-color:#9b8aff;background:#f2efff}.option:disabled{cursor:default}.option.correct{background:#e8f8ef;border-color:#48b77d}.option.wrong{background:#fff0f0;border-color:#e47b7b}#quizResult{font-size:13px;font-weight:700;margin-top:14px}.reset{display:none;margin-top:14px;padding:11px 17px;border-radius:9px;background:#7058ed;color:white;font-weight:700;font-size:12px}
     /* ABOUT / FAQ / FOOTER */
@@ -198,10 +217,24 @@
     </div></section>
 
     <section class="section section-soft" id="quiz"><div class="container">
-      <div class="section-head"><div class="kicker">TEST YOUR KNOWLEDGE</div><h2>Quick Knowledge Check</h2><p>Try this sample question and check your answer.</p></div>
-      <div class="quiz"><div class="quiz-top"><span>SCIENCE • SAMPLE QUIZ</span><span>QUESTION 1 / 1</span></div><h3>What is the chemical formula of water?</h3>
-        <button class="option" data-answer="wrong">A. CO₂</button><button class="option" data-answer="correct">B. H₂O</button><button class="option" data-answer="wrong">C. O₂</button><button class="option" data-answer="wrong">D. NaCl</button>
-        <p id="quizResult" aria-live="polite"></p><button class="reset" id="resetQuiz">Try Again ↻</button>
+      <div class="section-head"><div class="kicker">NCERT • CBSE PRACTICE HUB</div><h2>Question Bank & Online Quiz</h2><p>Choose your class, subject and difficulty. Attempt the quiz and check your score with explanations.</p></div>
+      <div class="qb-wrap">
+        <div class="qb-filters">
+          <div class="qb-field"><label for="qbClass">SELECT CLASS / कक्षा चुनें</label><select id="qbClass"><option value="9">Class 9</option><option value="10">Class 10</option></select></div>
+          <div class="qb-field"><label for="qbSubject">SELECT SUBJECT / विषय चुनें</label><select id="qbSubject"><option value="Maths">Mathematics / गणित</option><option value="Science">Science / विज्ञान</option><option value="English">English / अंग्रेज़ी</option><option value="Social Science">Social Science / सामाजिक विज्ञान</option><option value="Hindi">Hindi / हिंदी</option><option value="Computer">Computer / कंप्यूटर</option></select></div>
+          <div class="qb-field"><label for="qbLevel">DIFFICULTY / कठिनाई स्तर</label><select id="qbLevel"><option value="All">All Levels / सभी स्तर</option><option value="Easy">Easy / आसान</option><option value="Medium">Medium / मध्यम</option><option value="Hard">Hard / कठिन</option></select></div>
+        </div>
+        <div class="qb-actions"><button class="qb-start" id="qbStart">Start Quiz / क्विज शुरू करें</button><span id="qbAvailable" class="qb-note">Available questions: loading…</span></div>
+        <p class="qb-note">हर क्विज में अधिकतम 10 सवाल होंगे। सवालों का क्रम हर बार बदल सकता है।</p>
+        <div id="qbPlay" hidden>
+          <div class="qb-stats"><span id="qbLabel">CLASS 9 • MATHS</span><span id="qbCount">QUESTION 1 / 10</span></div>
+          <div class="qb-progress"><span id="qbProgress"></span></div>
+          <div class="qb-question" id="qbQuestion"></div>
+          <div id="qbOptions"></div>
+          <p class="qb-feedback" id="qbFeedback" aria-live="polite"></p>
+          <button class="qb-next" id="qbNext" hidden>Next Question →</button>
+        </div>
+        <div id="qbResult" class="qb-result" hidden></div>
       </div>
     </div></section>
 
@@ -262,30 +295,103 @@
       noResults.style.display = visible ? "none" : "block";
     });
 
-    // Sample quiz
-    const options = [...document.querySelectorAll(".option")];
-    const quizResult = document.getElementById("quizResult");
-    const resetQuiz = document.getElementById("resetQuiz");
-    options.forEach(option => option.addEventListener("click", () => {
-      options.forEach(btn => {
-        btn.disabled = true;
-        if (btn.dataset.answer === "correct") btn.classList.add("correct");
-      });
-      if (option.dataset.answer === "correct") {
-        quizResult.textContent = "✓ Correct answer! Excellent work.";
-        quizResult.style.color = "#15945b";
-      } else {
-        option.classList.add("wrong");
-        quizResult.textContent = "Not quite! The correct answer is H₂O.";
-        quizResult.style.color = "#d34c4c";
-      }
-      resetQuiz.style.display = "inline-block";
-    }));
-    resetQuiz.addEventListener("click", () => {
-      options.forEach(btn => { btn.disabled = false; btn.classList.remove("correct", "wrong"); });
-      quizResult.textContent = "";
-      resetQuiz.style.display = "none";
+    // NCERT/CBSE-aligned starter question bank. More chapter-wise questions will be added in batches.
+    const questionBank = [
+      {c:9,s:"Science",l:"Easy",q:"What is the SI unit of force? / बल की SI इकाई क्या है?",o:["Joule / जूल","Newton / न्यूटन","Watt / वाट","Pascal / पास्कल"],a:1,e:"Force is measured in newtons (N). / बल को न्यूटन में मापा जाता है।"},
+      {c:9,s:"Science",l:"Easy",q:"Which cell organelle is called the powerhouse of the cell? / कोशिका का पावरहाउस किसे कहते हैं?",o:["Nucleus / केंद्रक","Ribosome / राइबोसोम","Mitochondrion / माइटोकॉन्ड्रिया","Vacuole / रिक्तिका"],a:2,e:"Mitochondria release usable energy through cellular respiration. / माइटोकॉन्ड्रिया ऊर्जा उपलब्ध कराते हैं।"},
+      {c:9,s:"Science",l:"Medium",q:"Which state of matter has a definite volume but no definite shape? / किस अवस्था का आयतन निश्चित पर आकार अनिश्चित होता है?",o:["Solid / ठोस","Liquid / द्रव","Gas / गैस","Plasma / प्लाज़्मा"],a:1,e:"A liquid takes the shape of its container but keeps its volume. / द्रव पात्र का आकार लेता है।"},
+      {c:9,s:"Science",l:"Medium",q:"The basic structural and functional unit of life is the… / जीवन की मूल संरचनात्मक एवं क्रियात्मक इकाई है…",o:["Tissue / ऊतक","Organ / अंग","Cell / कोशिका","Organ system / अंग तंत्र"],a:2,e:"The cell is the basic unit of life. / कोशिका जीवन की मूल इकाई है।"},
+      {c:9,s:"Science",l:"Hard",q:"Which law explains why a passenger falls forward when a moving bus stops suddenly? / बस अचानक रुकने पर यात्री आगे क्यों झुकता है?",o:["Newton’s first law / न्यूटन का प्रथम नियम","Newton’s second law / द्वितीय नियम","Law of gravitation / गुरुत्वाकर्षण नियम","Archimedes’ principle / आर्किमिडीज़ सिद्धांत"],a:0,e:"Inertia of motion tends to keep the passenger moving forward. / गति का जड़त्व यात्री को आगे बनाए रखता है।"},
+      {c:9,s:"Maths",l:"Easy",q:"What is the degree of the polynomial 5x³ + 2x − 7? / इस बहुपद की घात क्या है?",o:["1","2","3","5"],a:2,e:"The highest power of x is 3. / x की सबसे बड़ी घात 3 है।"},
+      {c:9,s:"Maths",l:"Easy",q:"What is the coordinates of the origin? / मूलबिंदु के निर्देशांक क्या हैं?",o:["(1, 0)","(0, 1)","(0, 0)","(1, 1)"],a:2,e:"The origin is where both coordinate axes meet: (0,0). / दोनों अक्ष जहाँ मिलते हैं।"},
+      {c:9,s:"Maths",l:"Medium",q:"The sum of the angles of a triangle is… / त्रिभुज के कोणों का योग होता है…",o:["90°","180°","270°","360°"],a:1,e:"The interior angles of every Euclidean triangle add up to 180°. / त्रिभुज के कोणों का योग 180° है।"},
+      {c:9,s:"Maths",l:"Medium",q:"Which number is irrational? / इनमें से कौन-सी संख्या अपरिमेय है?",o:["0.25","√2","3/4","0.5"],a:1,e:"√2 cannot be expressed as a ratio of two integers. / √2 को दो पूर्णांकों के अनुपात में नहीं लिख सकते।"},
+      {c:9,s:"Maths",l:"Hard",q:"If x + 1/x = 3, what is x² + 1/x²? / यदि x + 1/x = 3, तो x² + 1/x² कितना है?",o:["5","7","9","11"],a:1,e:"Squaring gives x² + 2 + 1/x² = 9, so the value is 7. / पहचान से मान 7 है।"},
+      {c:9,s:"English",l:"Easy",q:"Choose the correct plural of “child”.",o:["Childs","Childes","Children","Childrens"],a:2,e:"Children is the irregular plural of child."},
+      {c:9,s:"English",l:"Easy",q:"Identify the noun: “Honesty is the best policy.”",o:["Honesty","Best","Is","The"],a:0,e:"Honesty is an abstract noun."},
+      {c:9,s:"English",l:"Medium",q:"Choose the correct tense: “She ___ to school every day.”",o:["go","goes","going","gone"],a:1,e:"The simple present with 'she' takes goes."},
+      {c:9,s:"English",l:"Medium",q:"Which figure of speech is used in “as brave as a lion”?",o:["Metaphor","Simile","Personification","Alliteration"],a:1,e:"A simile compares using 'as' or 'like'."},
+      {c:9,s:"English",l:"Hard",q:"Change into passive voice: “The teacher praised Ravi.”",o:["Ravi praised the teacher.","Ravi was praised by the teacher.","Ravi is praised by the teacher.","The teacher was praised."],a:1,e:"Simple past passive uses was/were + past participle."},
+      {c:9,s:"Social Science",l:"Easy",q:"In which year did the French Revolution begin? / फ्रांसीसी क्रांति किस वर्ष शुरू हुई?",o:["1776","1789","1815","1848"],a:1,e:"The French Revolution began in 1789. / फ्रांसीसी क्रांति 1789 में शुरू हुई।"},
+      {c:9,s:"Social Science",l:"Easy",q:"What is the imaginary line at 0° latitude called? / 0° अक्षांश की काल्पनिक रेखा क्या कहलाती है?",o:["Tropic of Cancer / कर्क रेखा","Equator / भूमध्य रेखा","Prime Meridian / प्रधान मध्याह्न","Arctic Circle / आर्कटिक वृत्त"],a:1,e:"The Equator is at 0° latitude. / भूमध्य रेखा 0° अक्षांश पर है।"},
+      {c:9,s:"Social Science",l:"Medium",q:"Which organ of government makes laws? / सरकार का कौन-सा अंग कानून बनाता है?",o:["Executive / कार्यपालिका","Legislature / विधायिका","Judiciary / न्यायपालिका","Election body / निर्वाचन निकाय"],a:1,e:"The legislature makes laws. / विधायिका कानून बनाती है।"},
+      {c:9,s:"Social Science",l:"Medium",q:"What is the main occupation in Palampur described in the NCERT chapter? / पालमपुर में मुख्य गतिविधि क्या है?",o:["Fishing / मछली पालन","Farming / खेती","Mining / खनन","Shipbuilding / जहाज़ निर्माण"],a:1,e:"Farming is the main production activity in Palampur. / खेती मुख्य उत्पादन गतिविधि है।"},
+      {c:9,s:"Social Science",l:"Hard",q:"Which is a major feature of a democratic government? / लोकतांत्रिक सरकार की प्रमुख विशेषता क्या है?",o:["Hereditary rule / वंशानुगत शासन","Free and fair elections / स्वतंत्र एवं निष्पक्ष चुनाव","Rule by one family / एक परिवार का शासन","No public participation / जनभागीदारी नहीं"],a:1,e:"Democracy requires meaningful, free and fair elections. / लोकतंत्र में स्वतंत्र और निष्पक्ष चुनाव आवश्यक हैं।"},
+      {c:9,s:"Hindi",l:"Easy",q:"‘विद्यालय’ शब्द में कौन-सी संधि है?",o:["गुण संधि","दीर्घ संधि","वृद्धि संधि","यण संधि"],a:1,e:"विद्या + आलय = विद्यालय; आ + आ से दीर्घ स्वर संधि।"},
+      {c:9,s:"Hindi",l:"Easy",q:"‘सुंदर’ का विलोम शब्द क्या है?",o:["मनोहर","कुरूप","आकर्षक","सुशील"],a:1,e:"सुंदर का विलोम कुरूप है।"},
+      {c:9,s:"Hindi",l:"Medium",q:"‘जो कभी न मरे’ के लिए एक शब्द है—",o:["अजर","अमर","अज्ञानी","अनुज"],a:1,e:"अमर का अर्थ है जो कभी न मरे।"},
+      {c:9,s:"Hindi",l:"Medium",q:"‘राम ने फल खाया।’ वाक्य में कर्ता कौन है?",o:["फल","खाया","ने","राम"],a:3,e:"जिसके द्वारा क्रिया की जाती है, वह कर्ता है—राम।"},
+      {c:9,s:"Hindi",l:"Hard",q:"‘नीलकंठ’ समास का कौन-सा उदाहरण है?",o:["द्वंद्व","बहुव्रीहि","अव्ययीभाव","द्विगु"],a:1,e:"नीला है कंठ जिसका—अर्थ किसी अन्य के लिए है, इसलिए बहुव्रीहि।"},
+      {c:9,s:"Computer",l:"Easy",q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Power Unit"],a:0,e:"CPU stands for Central Processing Unit."},
+      {c:9,s:"Computer",l:"Easy",q:"Which of these is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],a:2,e:"A keyboard is used to enter data into a computer."},
+      {c:9,s:"Computer",l:"Medium",q:"Which number system uses only 0 and 1?",o:["Decimal","Binary","Octal","Hexadecimal"],a:1,e:"The binary number system uses two digits: 0 and 1."},
+      {c:9,s:"Computer",l:"Medium",q:"What is the full form of URL?",o:["Uniform Resource Locator","Universal Record Link","United Resource Line","Uniform Read Location"],a:0,e:"URL means Uniform Resource Locator."},
+      {c:9,s:"Computer",l:"Hard",q:"Which memory is volatile? / कौन-सी मेमोरी अस्थायी (volatile) होती है?",o:["ROM","Hard disk","RAM","DVD"],a:2,e:"RAM loses its stored data when power is switched off. / बिजली बंद होने पर RAM का डेटा मिट जाता है।"},
+      {c:10,s:"Science",l:"Easy",q:"What is the chemical formula of water? / पानी का रासायनिक सूत्र क्या है?",o:["CO₂","H₂O","O₂","NaCl"],a:1,e:"Water contains two hydrogen atoms and one oxygen atom. / जल में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"},
+      {c:10,s:"Science",l:"Easy",q:"Which gas is released during photosynthesis? / प्रकाश संश्लेषण में कौन-सी गैस निकलती है?",o:["Carbon dioxide / कार्बन डाइऑक्साइड","Nitrogen / नाइट्रोजन","Oxygen / ऑक्सीजन","Hydrogen / हाइड्रोजन"],a:2,e:"Oxygen is released during photosynthesis. / प्रकाश संश्लेषण में ऑक्सीजन निकलती है।"},
+      {c:10,s:"Science",l:"Medium",q:"What is the pH of a neutral solution at 25°C? / 25°C पर उदासीन विलयन का pH कितना है?",o:["0","5","7","14"],a:2,e:"A neutral solution has pH 7 at 25°C. / उदासीन विलयन का pH 7 होता है।"},
+      {c:10,s:"Science",l:"Medium",q:"Which part of the neuron receives information? / न्यूरॉन का कौन-सा भाग सूचना ग्रहण करता है?",o:["Axon / अक्षतंतु","Dendrite / द्रुमिका","Synapse / सिनेप्स","Nucleus only / केवल केंद्रक"],a:1,e:"Dendrites receive incoming nerve impulses. / द्रुमिकाएँ संदेश ग्रहण करती हैं।"},
+      {c:10,s:"Science",l:"Hard",q:"If the resistance is doubled while voltage remains constant, current becomes… / विभवांतर स्थिर और प्रतिरोध दोगुना हो तो धारा…",o:["Doubled / दोगुनी","Halved / आधी","Four times / चार गुनी","Unchanged / अपरिवर्तित"],a:1,e:"By Ohm’s law I = V/R, doubling resistance halves current. / ओम के नियम से धारा आधी होगी।"},
+      {c:10,s:"Maths",l:"Easy",q:"What are the roots of x² − 5x + 6 = 0? / इस द्विघात समीकरण के मूल क्या हैं?",o:["1 and 6","2 and 3","−2 and −3","1 and 5"],a:1,e:"(x−2)(x−3)=0, so roots are 2 and 3. / गुणनखंड करने पर मूल 2 और 3 हैं।"},
+      {c:10,s:"Maths",l:"Easy",q:"The common difference of 3, 7, 11, 15,… is… / इस समांतर श्रेणी का सार्व अंतर है…",o:["2","3","4","5"],a:2,e:"7 − 3 = 4. / क्रमागत पदों का अंतर 4 है।"},
+      {c:10,s:"Maths",l:"Medium",q:"The distance between (0,0) and (3,4) is… / दोनों बिंदुओं के बीच दूरी है…",o:["3","4","5","7"],a:2,e:"Distance = √(3²+4²) = 5. / दूरी सूत्र से मान 5 है।"},
+      {c:10,s:"Maths",l:"Medium",q:"If sin θ = 3/5 for an acute angle, cos θ is…",o:["2/5","3/4","4/5","5/3"],a:2,e:"Using sin²θ + cos²θ = 1, cos θ = 4/5."},
+      {c:10,s:"Maths",l:"Hard",q:"The roots of a quadratic are equal when its discriminant is… / द्विघात के मूल समान कब होते हैं?",o:["Positive","Negative","Zero","One"],a:2,e:"Equal real roots occur when b² − 4ac = 0. / विविक्तकर शून्य होता है।"},
+      {c:10,s:"English",l:"Easy",q:"Choose the correct reported speech: He said, “I am tired.”",o:["He said that I am tired.","He said that he was tired.","He says he tired.","He said he is tiring."],a:1,e:"In reported speech, the pronoun and tense change appropriately."},
+      {c:10,s:"English",l:"Easy",q:"Choose the correct modal: You ___ obey traffic rules.",o:["might","must","would","could"],a:1,e:"Must expresses obligation."},
+      {c:10,s:"English",l:"Medium",q:"Identify the figure of speech: “The stars danced in the sky.”",o:["Personification","Simile","Oxymoron","Hyperbole"],a:0,e:"Human action is attributed to stars, so it is personification."},
+      {c:10,s:"English",l:"Medium",q:"Choose the correct passive voice: “They make cars here.”",o:["Cars made here.","Cars are made here.","Cars were made here.","Cars are making here."],a:1,e:"Simple present passive uses is/are + past participle."},
+      {c:10,s:"English",l:"Hard",q:"Choose the correctly punctuated sentence.",o:["Where are you going.","Where are you going?","Where are you going!","Where, are you going?"],a:1,e:"A direct question ends with a question mark."},
+      {c:10,s:"Social Science",l:"Easy",q:"When was the Constitution of India adopted? / भारत का संविधान कब अंगीकृत हुआ?",o:["15 August 1947","26 November 1949","26 January 1950","2 October 1950"],a:1,e:"The Constituent Assembly adopted it on 26 November 1949. / 26 नवंबर 1949 को अंगीकृत हुआ।"},
+      {c:10,s:"Social Science",l:"Easy",q:"Which sector includes agriculture? / कृषि किस क्षेत्र में आती है?",o:["Primary / प्राथमिक","Secondary / द्वितीयक","Tertiary / तृतीयक","Quaternary / चतुर्थक"],a:0,e:"Agriculture uses natural resources and belongs to the primary sector. / कृषि प्राथमिक क्षेत्र है।"},
+      {c:10,s:"Social Science",l:"Medium",q:"Which movement began with the Dandi March in 1930? / 1930 की दांडी यात्रा से कौन-सा आंदोलन शुरू हुआ?",o:["Non-Cooperation / असहयोग","Civil Disobedience / सविनय अवज्ञा","Quit India / भारत छोड़ो","Khilafat / खिलाफत"],a:1,e:"The Dandi March launched the Civil Disobedience Movement. / दांडी यात्रा ने सविनय अवज्ञा आंदोलन शुरू किया।"},
+      {c:10,s:"Social Science",l:"Medium",q:"What does federalism involve? / संघवाद में क्या शामिल है?",o:["One level of government only / केवल एक स्तर","Power sharing between levels / विभिन्न स्तरों में सत्ता का बँटवारा","Rule by the army / सेना का शासन","No constitution / संविधान नहीं"],a:1,e:"Federalism divides powers between different levels of government. / विभिन्न स्तरों में शक्तियों का विभाजन।"},
+      {c:10,s:"Social Science",l:"Hard",q:"Which institution settles disputes between citizens and the state under the Constitution? / संविधान के अंतर्गत विवादों का न्यायिक निपटारा कौन करता है?",o:["Judiciary / न्यायपालिका","Cabinet only / केवल मंत्रिमंडल","Political parties / राजनीतिक दल","Media / मीडिया"],a:0,e:"The independent judiciary interprets the Constitution and settles legal disputes. / स्वतंत्र न्यायपालिका विवादों का निपटारा करती है।"},
+      {c:10,s:"Hindi",l:"Easy",q:"‘आँखों का तारा’ मुहावरे का अर्थ है—",o:["बहुत दूर होना","बहुत प्यारा होना","क्रोधित होना","धोखा देना"],a:1,e:"इस मुहावरे का अर्थ है अत्यंत प्रिय होना।"},
+      {c:10,s:"Hindi",l:"Easy",q:"‘उन्नति’ का विलोम शब्द है—",o:["प्रगति","विकास","अवनति","सफलता"],a:2,e:"उन्नति का विलोम अवनति है।"},
+      {c:10,s:"Hindi",l:"Medium",q:"‘दशानन’ में कौन-सा समास है?",o:["द्विगु","बहुव्रीहि","कर्मधारय","अव्ययीभाव"],a:1,e:"दस आनन हैं जिसके—रावण; बहुव्रीहि समास।"},
+      {c:10,s:"Hindi",l:"Medium",q:"‘वह धीरे-धीरे चलता है।’ रेखांकित शब्द-युग्म किस प्रकार का है? (धीरे-धीरे)",o:["संज्ञा","सर्वनाम","क्रिया-विशेषण","विशेषण"],a:2,e:"धीरे-धीरे चलने की रीति बताता है, इसलिए क्रिया-विशेषण है।"},
+      {c:10,s:"Hindi",l:"Hard",q:"‘करुण रस’ का स्थायी भाव क्या है?",o:["रति","शोक","उत्साह","क्रोध"],a:1,e:"करुण रस का स्थायी भाव शोक है।"},
+      {c:10,s:"Computer",l:"Easy",q:"Which protocol is commonly used for secure websites?",o:["HTTP","HTTPS","FTP","SMTP"],a:1,e:"HTTPS encrypts communication between browser and website."},
+      {c:10,s:"Computer",l:"Easy",q:"Which of these is an example of an operating system?",o:["MS Word","Linux","Google Chrome","HTML"],a:1,e:"Linux is an operating system."},
+      {c:10,s:"Computer",l:"Medium",q:"In a spreadsheet, a formula usually begins with which symbol?",o:["#","=","@","&"],a:1,e:"Spreadsheet formulas commonly begin with an equals sign."},
+      {c:10,s:"Computer",l:"Medium",q:"What is phishing?",o:["A data backup method","A fraudulent attempt to steal information","A programming language","A type of printer"],a:1,e:"Phishing tricks users into revealing sensitive information."},
+      {c:10,s:"Computer",l:"Hard",q:"Which principle gives users only the access they need to do their work?",o:["Open access","Least privilege","Data duplication","Public sharing"],a:1,e:"The principle of least privilege limits access to what is necessary."}
+    ];
+
+    const qbClass=document.getElementById("qbClass"), qbSubject=document.getElementById("qbSubject"), qbLevel=document.getElementById("qbLevel");
+    const qbAvailable=document.getElementById("qbAvailable"), qbStart=document.getElementById("qbStart"), qbPlay=document.getElementById("qbPlay"), qbResult=document.getElementById("qbResult");
+    const qbLabel=document.getElementById("qbLabel"), qbCount=document.getElementById("qbCount"), qbProgress=document.getElementById("qbProgress");
+    const qbQuestion=document.getElementById("qbQuestion"), qbOptions=document.getElementById("qbOptions"), qbFeedback=document.getElementById("qbFeedback"), qbNext=document.getElementById("qbNext");
+    let qbSet=[], qbIndex=0, qbScore=0, qbAnswered=false;
+    function qbFiltered(){return questionBank.filter(q=>q.c===Number(qbClass.value)&&q.s===qbSubject.value&&(qbLevel.value==="All"||q.l===qbLevel.value));}
+    function qbUpdateAvailable(){const n=qbFiltered().length;qbAvailable.textContent=n+" questions available in this selection";qbStart.disabled=n===0;}
+    [qbClass,qbSubject,qbLevel].forEach(el=>el.addEventListener("change",qbUpdateAvailable));
+    function qbRender(){
+      const q=qbSet[qbIndex];qbAnswered=false;
+      qbLabel.textContent="CLASS "+qbClass.value+" • "+qbSubject.value.toUpperCase()+" • "+qbLevel.value.toUpperCase();
+      qbCount.textContent="QUESTION "+(qbIndex+1)+" / "+qbSet.length;
+      qbProgress.style.width=(qbIndex/qbSet.length*100)+"%";
+      qbQuestion.textContent=q.q;qbOptions.innerHTML="";qbFeedback.textContent="";qbNext.hidden=true;
+      q.o.forEach((choice,i)=>{const b=document.createElement("button");b.className="qb-option";b.type="button";b.textContent=String.fromCharCode(65+i)+". "+choice;b.addEventListener("click",()=>qbAnswer(i,b));qbOptions.appendChild(b);});
+    }
+    function qbAnswer(chosen,button){
+      if(qbAnswered)return;qbAnswered=true;const q=qbSet[qbIndex];const buttons=[...qbOptions.children];
+      buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});
+      if(chosen===q.a){qbScore++;qbFeedback.textContent="✓ Correct! "+q.e;}else{button.classList.add("wrong");qbFeedback.textContent="Not quite. Correct answer: "+q.o[q.a]+". "+q.e;}
+      qbNext.textContent=qbIndex===qbSet.length-1?"See Result / परिणाम देखें":"Next Question →";qbNext.hidden=false;
+    }
+    qbStart.addEventListener("click",()=>{
+      qbSet=qbFiltered().slice().sort(()=>Math.random()-.5).slice(0,10);qbIndex=0;qbScore=0;qbResult.hidden=true;qbPlay.hidden=false;qbRender();
     });
+    qbNext.addEventListener("click",()=>{
+      qbIndex++;if(qbIndex<qbSet.length){qbRender();return;}
+      qbPlay.hidden=true;qbResult.hidden=false;qbProgress.style.width="100%";
+      const pct=Math.round(qbScore/qbSet.length*100);
+      qbResult.innerHTML="<div>QUIZ COMPLETED</div><strong>"+qbScore+" / "+qbSet.length+"</strong><b>"+pct+"% Score</b><p>"+(pct>=80?"Excellent work! Keep it up.":pct>=50?"Good effort! Revise and try again.":"Keep practising. You can improve!")+"</p><button class='qb-restart' id='qbAgain'>Try Again ↻</button>";
+      document.getElementById("qbAgain").addEventListener("click",()=>qbStart.click());
+    });
+    qbUpdateAvailable();
 
     // Current year
     document.getElementById("year").textContent = new Date().getFullYear();
