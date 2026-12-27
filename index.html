@@ -332,6 +332,18 @@
       menuBtn.setAttribute("aria-expanded", "false");
     }));
 
+    // Study library filters
+    const libraryClass=document.getElementById("libraryClass");
+    const librarySubject=document.getElementById("librarySubject");
+    function filterLibrary(){
+      const subject=librarySubject.value;
+      document.querySelectorAll("#libraryGrid .library-card").forEach(card=>{
+        card.style.display=(subject==="all"||card.dataset.subject===subject||card.dataset.subject==="all")?"":"none";
+      });
+    }
+    libraryClass.addEventListener("change",filterLibrary);
+    librarySubject.addEventListener("change",filterLibrary);
+
     // Resource search
     const searchInput = document.getElementById("resourceSearch");
     const resourceCards = [...document.querySelectorAll(".resource")];
