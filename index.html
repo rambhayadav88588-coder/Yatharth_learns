@@ -18,23 +18,38 @@
     h1,h2,h3,.brand{font-family:Outfit,sans-serif}
     a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}
     .container{width:min(1160px,90%);margin:auto}
-    /* PREMIUM LOADER */
-    #loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#22285b 0%,#101735 42%,#080d20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
-    #loader::before,#loader::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
-    #loader::before{width:330px;height:330px;top:-170px;right:-100px;background:#6652ed33}
-    #loader::after{width:300px;height:300px;bottom:-180px;left:-100px;background:#36a9ff22}
+    /* PREMIUM 3D INTRO LOADER */
+    #loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#202653 0%,#101735 46%,#080d20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+    #loader::before,#loader::after{content:"";position:absolute;border-radius:50%;filter:blur(3px);pointer-events:none}
+    #loader::before{width:380px;height:380px;top:-190px;right:-130px;background:#8065ff2b}
+    #loader::after{width:340px;height:340px;bottom:-190px;left:-130px;background:#55b8ff20}
+    .loader-orbit{position:absolute;width:520px;height:520px;border:1px solid #8e83ff16;border-radius:50%;box-shadow:0 0 80px #8065ff0c,inset 0 0 70px #55b8ff0a;animation:orbitPulse 5s ease-in-out infinite}
+    .loader-orbit::before,.loader-orbit::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#8c7cff;box-shadow:0 0 18px #8c7cff;top:16%;left:18%}
+    .loader-orbit::after{width:5px;height:5px;background:#55c8ff;box-shadow:0 0 16px #55c8ff;top:auto;left:auto;right:14%;bottom:21%}
     #loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .loader-content{position:relative;z-index:1;width:min(440px,86vw);text-align:center}
-    .loader-mark{width:76px;height:76px;margin:0 auto 20px;border:1px solid #a99bff88;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#7664ff,#318edb);box-shadow:0 0 48px #7867ff66,inset 0 1px #ffffff66;font:800 29px Outfit,sans-serif;letter-spacing:-2px}
-    .loader-brand{font:800 clamp(22px,5vw,29px) Outfit,sans-serif;letter-spacing:1.2px}
+    .loader-content{position:relative;z-index:1;width:min(460px,88vw);text-align:center;padding:26px 18px 22px}
+    .loader-stage{position:relative;width:min(310px,76vw);height:220px;margin:0 auto 8px;display:grid;place-items:center;perspective:900px}
+    .loader-glass{position:absolute;width:205px;height:165px;border:1px solid #55b8ff55;background:linear-gradient(145deg,#ffffff09,#8065ff0b);box-shadow:0 0 45px #55b8ff12,inset 0 0 35px #8065ff0b;transform-style:preserve-3d;animation:glassTurn 8s ease-in-out infinite}
+    .loader-glass::before{content:"";position:absolute;inset:12px;border:1px solid #a99aff44;transform:translateZ(22px)}
+    .loader-glass::after{content:"";position:absolute;inset:-12px;border:1px solid #55c8ff26;transform:translateZ(-22px)}
+    .loader-mark{position:relative;z-index:2;width:88px;height:88px;border:1px solid #b7adff99;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#8065ff,#318edb);box-shadow:0 0 48px #7867ff88,inset 0 1px #ffffff80;font:800 31px Outfit,sans-serif;letter-spacing:-2px;animation:markFloat 3.2s ease-in-out infinite}
+    .loader-brand{font:800 clamp(23px,5.5vw,31px) Outfit,sans-serif;letter-spacing:1.5px;text-shadow:0 0 24px #8065ff44}
     .loader-brand span{color:#a99aff}
-    .loader-tagline{margin-top:8px;color:#c7d1ed;font-size:13px;letter-spacing:.4px}
-    .loader-divider{width:48px;height:3px;margin:23px auto;background:linear-gradient(90deg,#8c72ff,#55c8ff);border-radius:10px}
-    .loader-status{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#dce4ff;font-size:12px}
+    .loader-tagline{margin-top:9px;color:#c7d1ed;font-size:12px;letter-spacing:1.7px;text-transform:uppercase}
+    .loader-divider{width:58px;height:3px;margin:20px auto;background:linear-gradient(90deg,#8c72ff,#55c8ff);border-radius:10px;box-shadow:0 0 16px #8065ff88}
+    .loader-status{display:flex;justify-content:space-between;gap:12px;margin:0 auto 10px;max-width:360px;color:#dce4ff;font-size:11px}
     #loaderPercent{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-    .loader-track{height:7px;background:#ffffff20;border:1px solid #ffffff18;border-radius:20px;overflow:hidden}
+    .loader-track{max-width:360px;height:7px;margin:auto;background:#ffffff20;border:1px solid #ffffff18;border-radius:20px;overflow:hidden}
     #loaderBar{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#8065ff,#59c8ff);box-shadow:0 0 18px #65aaffaa;transition:width .22s ease}
-    .loader-foot{margin-top:22px;color:#8290b9;font-size:9px;letter-spacing:2.2px;font-weight:800}
+    .loader-enter{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(310px,82vw);margin-top:24px;padding:15px 24px;border:1px solid #b4a6ff88;border-radius:999px;color:#fff;background:linear-gradient(110deg,#7058e8,#348edb);box-shadow:0 10px 34px #6558e555,inset 0 1px #ffffff55;font-size:12px;font-weight:800;letter-spacing:1.5px;transition:transform .25s,box-shadow .25s}
+    .loader-enter:hover{transform:translateY(-3px);box-shadow:0 14px 42px #6558e577,inset 0 1px #ffffff66}
+    .loader-enter:focus-visible{outline:3px solid #a99aff;outline-offset:4px}
+    .loader-foot{margin-top:20px;color:#9aa6ce;font-size:9px;letter-spacing:2.4px;font-weight:800}
+    @keyframes glassTurn{0%,100%{transform:rotateX(13deg) rotateY(-18deg) rotateZ(-3deg)}50%{transform:rotateX(-13deg) rotateY(18deg) rotateZ(3deg)}}
+    @keyframes markFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+    @keyframes orbitPulse{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+    @media(max-height:650px){.loader-stage{height:170px}.loader-mark{width:72px;height:72px}.loader-content{padding:12px}.loader-enter{margin-top:15px}}
+    @media(prefers-reduced-motion:reduce){.loader-glass,.loader-mark,.loader-orbit{animation:none!important}}
     /* NAV */
     header{position:sticky;top:0;z-index:1000;background:#0d1430f5;color:#fff;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
     .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -86,14 +101,19 @@
 </head>
 <body class="loading">
   <div id="loader" role="status" aria-label="Loading Yatharth Learns">
+    <div class="loader-orbit" aria-hidden="true"></div>
     <div class="loader-content">
-      <div class="loader-mark">YL</div>
+      <div class="loader-stage" aria-hidden="true">
+        <div class="loader-glass"></div>
+        <div class="loader-mark">YL</div>
+      </div>
       <div class="loader-brand">YATHARTH <span>LEARNS</span></div>
-      <p class="loader-tagline">Learn Smarter. Achieve More.</p>
+      <p class="loader-tagline">Your Digital Learning Experience</p>
       <div class="loader-divider"></div>
       <div class="loader-status"><span id="loaderStatus">Preparing your learning space</span><span id="loaderPercent">0%</span></div>
       <div class="loader-track"><span id="loaderBar"></span></div>
-      <p class="loader-foot">YOUR SMART LEARNING DESTINATION</p>
+      <button class="loader-enter" id="loaderEnter" type="button">ENTER YATHARTH LEARNS <span aria-hidden="true">→</span></button>
+      <p class="loader-foot">LEARN • EXPLORE • GROW • ACHIEVE</p>
     </div>
   </div>
 
@@ -270,12 +290,13 @@
     // Current year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Premium loader: keep the branded intro visible for at least 2.2 seconds.
+    // Premium loader: keep the animated branded intro visible for at least 4.5 seconds.
     (() => {
       const loader = document.getElementById("loader");
       const bar = document.getElementById("loaderBar");
       const percent = document.getElementById("loaderPercent");
       const status = document.getElementById("loaderStatus");
+      const enterButton = document.getElementById("loaderEnter");
       const MINIMUM_DISPLAY = 4500;
       const MAXIMUM_WAIT = 8000;
       const startedAt = Date.now();
@@ -283,6 +304,20 @@
       let pageReady = document.readyState === "complete";
       let finished = false;
       let progressTimer;
+
+      function hideLoader() {
+        if (finished) return;
+        finished = true;
+        clearInterval(progressTimer);
+        setProgress(100, "Your learning space is ready");
+        window.setTimeout(() => {
+          loader.classList.add("is-hidden");
+          document.body.classList.remove("loading");
+          window.setTimeout(() => loader.remove(), 700);
+        }, 220);
+      }
+
+      enterButton.addEventListener("click", hideLoader);
 
       function setProgress(value, message) {
         progress = Math.min(100, value);
@@ -296,14 +331,7 @@
         const remaining = Math.max(0, MINIMUM_DISPLAY - (Date.now() - startedAt));
         window.setTimeout(() => {
           if (finished) return;
-          finished = true;
-          clearInterval(progressTimer);
-          setProgress(100, "Your learning space is ready");
-          window.setTimeout(() => {
-            loader.classList.add("is-hidden");
-            document.body.classList.remove("loading");
-            window.setTimeout(() => loader.remove(), 650);
-          }, 260);
+          hideLoader();
         }, remaining);
       }
 
