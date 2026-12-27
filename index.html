@@ -227,7 +227,7 @@
         <div class="qb-actions"><button class="qb-start" id="qbStart">Start Quiz / क्विज शुरू करें</button><span id="qbAvailable" class="qb-note">Available questions: loading…</span></div>
         <p class="qb-note">हर क्विज में अधिकतम 10 सवाल होंगे। सवालों का क्रम हर बार बदल सकता है।</p>
         <div id="qbPlay" hidden>
-          <div class="qb-stats"><span id="qbLabel">CLASS 9 • MATHS</span><span id="qbCount">QUESTION 1 / 10</span></div>
+          <div class="qb-stats"><span id="qbLabel">CLASS 9 • MATHS</span><span id="qbCount">QUESTION 1 / 10</span><span id="qbTimer" role="timer">⏱ 20s</span></div>
           <div class="qb-progress"><span id="qbProgress"></span></div>
           <div class="qb-question" id="qbQuestion"></div>
           <div id="qbOptions"></div>
@@ -361,12 +361,14 @@
 
     const qbClass=document.getElementById("qbClass"), qbSubject=document.getElementById("qbSubject"), qbLevel=document.getElementById("qbLevel");
     const qbAvailable=document.getElementById("qbAvailable"), qbStart=document.getElementById("qbStart"), qbPlay=document.getElementById("qbPlay"), qbResult=document.getElementById("qbResult");
-    const qbLabel=document.getElementById("qbLabel"), qbCount=document.getElementById("qbCount"), qbProgress=document.getElementById("qbProgress");
+    const qbLabel=document.getElementById("qbLabel"), qbCount=document.getElementById("qbCount"), qbProgress=document.getElementById("qbProgress"), qbTimer=document.getElementById("qbTimer");
     const qbQuestion=document.getElementById("qbQuestion"), qbOptions=document.getElementById("qbOptions"), qbFeedback=document.getElementById("qbFeedback"), qbNext=document.getElementById("qbNext");
-    let qbSet=[], qbIndex=0, qbScore=0, qbAnswered=false;
+    let qbSet=[], qbIndex=0, qbScore=0, qbAnswered=false, qbSeconds=20, qbClock=null;
     function qbFiltered(){return questionBank.filter(q=>q.c===Number(qbClass.value)&&q.s===qbSubject.value&&(qbLevel.value==="All"||q.l===qbLevel.value));}
     function qbUpdateAvailable(){const n=qbFiltered().length;qbAvailable.textContent=n+" questions available in this selection";qbStart.disabled=n===0;}
     [qbClass,qbSubject,qbLevel].forEach(el=>el.addEventListener("change",qbUpdateAvailable));
+    function qbStopClock(){if(qbClock){clearInterval(qbClock);qbClock=null;}}
+    function qbStartClock(){qbStopClock();qbSeconds=20;qbTimer.textContent="⏱ "+qbSeconds+"s";qbTimer.style.color="";qbClock=setInterval(()=>{qbSeconds--;qbTimer.textContent="⏱ "+qbSeconds+"s";if(qbSeconds<=5)qbTimer.style.color="#d34c4c";if(qbSeconds<=0){qbStopClock();qbAnswer(-1,null,true);}},1000);}
     function qbRender(){
       const q=qbSet[qbIndex];qbAnswered=false;
       qbLabel.textContent="CLASS "+qbClass.value+" • "+qbSubject.value.toUpperCase()+" • "+qbLevel.value.toUpperCase();
@@ -374,19 +376,21 @@
       qbProgress.style.width=(qbIndex/qbSet.length*100)+"%";
       qbQuestion.textContent=q.q;qbOptions.innerHTML="";qbFeedback.textContent="";qbNext.hidden=true;
       q.o.forEach((choice,i)=>{const b=document.createElement("button");b.className="qb-option";b.type="button";b.textContent=String.fromCharCode(65+i)+". "+choice;b.addEventListener("click",()=>qbAnswer(i,b));qbOptions.appendChild(b);});
+      qbStartClock();
     }
-    function qbAnswer(chosen,button){
-      if(qbAnswered)return;qbAnswered=true;const q=qbSet[qbIndex];const buttons=[...qbOptions.children];
+    function qbAnswer(chosen,button,timedOut=false){
+      if(qbAnswered)return;qbAnswered=true;qbStopClock();const q=qbSet[qbIndex];const buttons=[...qbOptions.children];
       buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});
-      if(chosen===q.a){qbScore++;qbFeedback.textContent="✓ Correct! "+q.e;}else{button.classList.add("wrong");qbFeedback.textContent="Not quite. Correct answer: "+q.o[q.a]+". "+q.e;}
+      if(chosen===q.a){qbScore++;qbFeedback.textContent="✓ Correct answer! "+q.e;}
+      else{if(button)button.classList.add("wrong");qbFeedback.textContent=(timedOut?"⏰ Time is up! ":"✗ Wrong answer! ")+"Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;}
       qbNext.textContent=qbIndex===qbSet.length-1?"See Result / परिणाम देखें":"Next Question →";qbNext.hidden=false;
     }
     qbStart.addEventListener("click",()=>{
       qbSet=qbFiltered().slice().sort(()=>Math.random()-.5).slice(0,10);qbIndex=0;qbScore=0;qbResult.hidden=true;qbPlay.hidden=false;qbRender();
     });
     qbNext.addEventListener("click",()=>{
-      qbIndex++;if(qbIndex<qbSet.length){qbRender();return;}
-      qbPlay.hidden=true;qbResult.hidden=false;qbProgress.style.width="100%";
+      qbStopClock();qbIndex++;if(qbIndex<qbSet.length){qbRender();return;}
+      qbStopClock();qbPlay.hidden=true;qbResult.hidden=false;qbProgress.style.width="100%";
       const pct=Math.round(qbScore/qbSet.length*100);
       qbResult.innerHTML="<div>QUIZ COMPLETED</div><strong>"+qbScore+" / "+qbSet.length+"</strong><b>"+pct+"% Score</b><p>"+(pct>=80?"Excellent work! Keep it up.":pct>=50?"Good effort! Revise and try again.":"Keep practising. You can improve!")+"</p><button class='qb-restart' id='qbAgain'>Try Again ↻</button>";
       document.getElementById("qbAgain").addEventListener("click",()=>qbStart.click());
