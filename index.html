@@ -116,6 +116,18 @@
     @media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-card{width:min(100%,420px)}.resource-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:650px){.menu-btn{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:74px;left:0;width:100%;padding:20px 5%;background:#0d1430;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid #ffffff18}.nav-links.open{display:flex}.hero{padding:70px 0}.hero h1{letter-spacing:-1px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:22px}.class-grid,.subject-grid,.feature-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}.section{padding:60px 0}.footer-grid{grid-template-columns:1fr}.quiz{padding:21px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+    /* STUDY LIBRARY & BOARD PAPERS */
+    .library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .library-card{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:15px;background:#fff}
+    .library-card p{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
+    .library-card a,.library-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:9px;background:linear-gradient(120deg,#8065ff,#438ff0);color:#fff;font-size:11px;font-weight:800}
+    .library-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 auto 22px}
+    .library-tools select{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:150px}
+    .year-chips{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+    .year-chips a{padding:8px 11px;border:1px solid #dfe3f0;border-radius:8px;color:#5746c4;font-size:11px;font-weight:800;background:#fff}
+    .notice{padding:14px 16px;border-left:3px solid #8065ff;background:#f3f1ff;border-radius:8px;color:#555d7a;font-size:12px;line-height:1.7;margin-top:18px}
+    @media(max-width:650px){.library-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="loading">
@@ -141,7 +153,7 @@
       <a href="#home" class="brand">YATHARTH<span> LEARNS.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#faq">FAQ</a>
+        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#notes">Notes</a><a href="#papers">Board Papers</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
       <a class="nav-cta" href="#classes">Start Learning ↗</a>
     </div>
@@ -171,8 +183,8 @@
     <section class="section" id="classes"><div class="container">
       <div class="section-head"><div class="kicker">SELECT YOUR CLASS</div><h2>Your Classroom, Your Future</h2><p>Choose your class and explore learning resources made to support your studies.</p></div>
       <div class="class-grid">
-        <article class="class-card class-nine"><span class="tag">FOUNDATION & CONCEPTS</span><h3>Class 09</h3><p>Build strong concepts with chapter-wise learning material and practice resources.</p><a href="#resources">Explore Class 9 →</a><span class="class-art">📘</span></article>
-        <article class="class-card class-ten"><span class="tag">BOARD PREPARATION</span><h3>Class 10</h3><p>Prepare with focused revision, important topics and exam practice resources.</p><a href="#resources">Explore Class 10 →</a><span class="class-art">🎯</span></article>
+        <article class="class-card class-nine"><span class="tag">FOUNDATION & CONCEPTS</span><h3>Class 09</h3><p>Build strong concepts with chapter-wise learning material and practice resources.</p><a href="#notes">Explore Class 9 →</a><span class="class-art">📘</span></article>
+        <article class="class-card class-ten"><span class="tag">BOARD PREPARATION</span><h3>Class 10</h3><p>Prepare with focused revision, important topics and exam practice resources.</p><a href="#papers">Board Papers →</a><span class="class-art">🎯</span></article>
       </div>
     </div></section>
 
@@ -192,14 +204,14 @@
       <div class="section-head"><div class="kicker">YOUR STUDY TOOLKIT</div><h2>Everything You Need to Learn</h2><p>Search the study resource categories available on this homepage.</p></div>
       <div class="search"><input id="resourceSearch" type="search" placeholder="Search notes, tests, PDFs, videos..." aria-label="Search resources"></div>
       <div class="resource-grid" id="resourceGrid">
-        <article class="resource" data-search="notes study chapter revision"><div class="r-icon">📖</div><h3>Study Notes</h3><p>Chapter-wise notes and revision material.</p><a href="#classes">Explore Classes →</a></article>
+        <article class="resource" data-search="notes study chapter revision"><div class="r-icon">📖</div><h3>Study Notes</h3><p>Chapter-wise notes and revision material.</p><a href="#notes">Open Notes Library →</a></article>
         <article class="resource" data-search="practice questions worksheet"><div class="r-icon">✍️</div><h3>Practice Questions</h3><p>Improve your understanding with practice.</p><a href="#quiz">Try Sample Quiz →</a></article>
-        <article class="resource" data-search="pdf download worksheets"><div class="r-icon">📄</div><h3>PDF Library</h3><p>A place to organise downloadable study material.</p><a href="#classes">Choose Class →</a></article>
+        <article class="resource" data-search="pdf download worksheets"><div class="r-icon">📄</div><h3>PDF Library</h3><p>A place to organise downloadable study material.</p><a href="#notes">Open PDF Library →</a></article>
         <article class="resource" data-search="online test exam quiz"><div class="r-icon">🎯</div><h3>Online Tests</h3><p>Check your knowledge with quizzes.</p><a href="#quiz">Start Sample Quiz →</a></article>
-        <article class="resource" data-search="video lessons learning"><div class="r-icon">🎬</div><h3>Video Lessons</h3><p>Learn concepts through video lessons.</p><a href="#subjects">Explore Subjects →</a></article>
-        <article class="resource" data-search="important questions exam preparation"><div class="r-icon">⭐</div><h3>Important Questions</h3><p>Revise key topics and questions.</p><a href="#classes">Choose Class →</a></article>
+        <article class="resource" data-search="video lessons learning"><div class="r-icon">🎬</div><h3>Video Lessons</h3><p>Learn concepts through video lessons.</p><a href="#notes">Open Study Library →</a></article>
+        <article class="resource" data-search="important questions exam preparation"><div class="r-icon">⭐</div><h3>Important Questions</h3><p>Revise key topics and questions.</p><a href="#papers">Open Board Papers →</a></article>
         <article class="resource" data-search="bilingual hindi english language"><div class="r-icon">🌐</div><h3>Hindi & English</h3><p>Learning support in two languages.</p><a href="#subjects">Choose Subject →</a></article>
-        <article class="resource" data-search="study routine learning tips"><div class="r-icon">📊</div><h3>Study Guidance</h3><p>Build a consistent and organised study routine.</p><a href="#features">Explore Features →</a></article>
+        <article class="resource" data-search="study routine learning tips"><div class="r-icon">📊</div><h3>Study Guidance</h3><p>Build a consistent and organised study routine.</p><a href="#notes">Open Study Library →</a></article>
         <p class="no-results" id="noResults">No matching resources found. Try another search.</p>
       </div>
     </div></section>
@@ -216,7 +228,47 @@
       </div>
     </div></section>
 
-    <section class="section section-soft" id="quiz"><div class="container">
+
+    <section class="section section-soft" id="notes"><div class="container">
+      <div class="section-head"><div class="kicker">STUDY MATERIAL LIBRARY</div><h2>Notes & Textbook Library</h2><p>कक्षा और विषय के अनुसार किताबें व पढ़ाई की सामग्री खोलें। आधिकारिक NCERT स्रोतों से पढ़ें।</p></div>
+      <div class="library-tools">
+        <select id="libraryClass" aria-label="Select class"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+        <select id="librarySubject" aria-label="Select subject"><option value="all">All Subjects</option><option value="maths">Mathematics</option><option value="science">Science</option><option value="english">English</option><option value="social">Social Science</option><option value="hindi">Hindi</option></select>
+      </div>
+      <div class="library-grid" id="libraryGrid">
+        <article class="library-card" data-subject="maths"><div class="subject-icon">📐</div><h3>Mathematics / गणित</h3><p>NCERT गणित की पाठ्यपुस्तक और अध्यायों से अभ्यास करें।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
+        <article class="library-card" data-subject="science"><div class="subject-icon">🔬</div><h3>Science / विज्ञान</h3><p>Physics, Chemistry और Biology के NCERT chapters पढ़ें।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
+        <article class="library-card" data-subject="english"><div class="subject-icon">📚</div><h3>English / अंग्रेज़ी</h3><p>Literature, reading और language की पाठ्यपुस्तकें।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
+        <article class="library-card" data-subject="social"><div class="subject-icon">🌍</div><h3>Social Science / सामाजिक विज्ञान</h3><p>History, Geography, Political Science और Economics।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
+        <article class="library-card" data-subject="hindi"><div class="subject-icon">🇮🇳</div><h3>Hindi / हिंदी</h3><p>हिंदी साहित्य और व्याकरण के लिए पाठ्यपुस्तकें।</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT Books ↗</a></article>
+        <article class="library-card" data-subject="all"><div class="subject-icon">📱</div><h3>ePathshala Digital Library</h3><p>NCERT की डिजिटल किताबें और अन्य शिक्षण सामग्री।</p><a href="https://epathshala.nic.in/" target="_blank" rel="noopener">Open ePathshala ↗</a></article>
+      </div>
+      <p class="notice">ध्यान दें: इस समय वेबसाइट में अलग से लिखे हुए chapter-wise notes/PDF upload नहीं हैं। ये बटन आधिकारिक NCERT और ePathshala किताबों तक ले जाते हैं; अपने बनाए हुए नोट्स और PDFs बाद में यहाँ जोड़े जा सकते हैं।</p>
+    </div></section>
+
+    <section class="section section-white" id="papers"><div class="container">
+      <div class="section-head"><div class="kicker">BOARD EXAM PREPARATION</div><h2>Class 10 Previous Year Papers</h2><p>2015–2025 के उपलब्ध CBSE प्रश्न-पत्र, sample papers और marking schemes आधिकारिक स्रोतों से खोलें।</p></div>
+      <div class="library-grid">
+        <article class="library-card"><div class="subject-icon">📄</div><h3>CBSE Previous Year Papers</h3><p>CBSE के आधिकारिक प्रश्न-पत्र संग्रह में Class 10 चुनें। यहाँ अलग-अलग विषयों और उपलब्ध वर्षों के पेपर मिलते हैं।</p><a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener">Open Official Question Papers ↗</a></article>
+        <article class="library-card"><div class="subject-icon">🗂️</div><h3>Older Papers: 2015–2017</h3><p>पुराने प्रश्न-पत्र और marking schemes के लिए CBSE का ऐतिहासिक archive देखें।</p><a href="https://www.cbse.gov.in/curric~1/qpms2015/qpms2015.htm" target="_blank" rel="noopener">Open 2015 Archive ↗</a></article>
+        <article class="library-card"><div class="subject-icon">📝</div><h3>Sample Papers: 2015–2025</h3><p>अलग-अलग शैक्षणिक सत्रों के Class 10 sample question papers और marking schemes।</p><a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">Open Sample Paper Archive ↗</a></article>
+      </div>
+      <div class="year-chips" aria-label="Sample paper years">
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2025–26</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2024–25</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2023–24</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2022–23</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2021–22</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2020–21</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2019–20</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2018–19</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2017–18</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2016–17</a>
+        <a href="https://cbseacademic.nic.in/sqp_archive.html" target="_blank" rel="noopener">2015–16</a>
+      </div>
+      <p class="notice">महत्वपूर्ण: 2020 में नियमित Class 10 बोर्ड परीक्षा सभी विषयों में सामान्य रूप से पूरी नहीं हुई थी। 2015–2025 के हर subject/set का एक ही डाउनलोड पैक अभी इस वेबसाइट पर upload नहीं है। ऊपर दिए गए official archives में उपलब्ध पेपर मिलेंगे; हम subject-wise direct PDF links की सूची आगे जोड़ सकते हैं।</p>
+    </div></section>
+\n    <section class="section section-soft" id="quiz"><div class="container">
       <div class="section-head"><div class="kicker">NCERT • CBSE PRACTICE HUB</div><h2>Question Bank & Online Quiz</h2><p>Choose your class, subject and difficulty. Attempt the quiz and check your score with explanations.</p></div>
       <div class="qb-wrap">
         <div class="qb-filters">
