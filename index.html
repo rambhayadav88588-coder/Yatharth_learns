@@ -128,6 +128,32 @@
     .year-chips a{padding:8px 11px;border:1px solid #dfe3f0;border-radius:8px;color:#5746c4;font-size:11px;font-weight:800;background:#fff}
     .notice{padding:14px 16px;border-left:3px solid #8065ff;background:#f3f1ff;border-radius:8px;color:#555d7a;font-size:12px;line-height:1.7;margin-top:18px}
     @media(max-width:650px){.library-grid{grid-template-columns:1fr}}
+  
+    /* YATHARTH AI CHAT */
+    #yatharth-ai-launch{position:fixed;right:22px;bottom:22px;z-index:1500;display:flex;align-items:center;gap:10px;padding:13px 18px;border:0;border-radius:999px;color:#fff;background:linear-gradient(120deg,#7058e8,#348edb);box-shadow:0 12px 35px #30206a55;font-weight:800;font-size:13px}
+    #yatharth-ai-launch .ai-spark{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffff25;font-size:17px}
+    #yatharth-ai-panel{position:fixed;right:22px;bottom:86px;z-index:1501;display:none;flex-direction:column;width:min(390px,calc(100vw - 28px));height:min(620px,calc(100dvh - 120px));min-height:420px;overflow:hidden;border:1px solid #dcdcf2;border-radius:22px;background:#fff;box-shadow:0 25px 80px #11193635}
+    #yatharth-ai-panel.open{display:flex}
+    .yai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;color:#fff;background:linear-gradient(120deg,#171d43,#5140ad)}
+    .yai-logo{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#a99aff,#4e8eea);font:800 15px Outfit,sans-serif}
+    .yai-head-copy{flex:1}.yai-head-copy strong{display:block;font:800 15px Outfit,sans-serif;letter-spacing:.5px}.yai-head-copy small{display:block;margin-top:3px;color:#cbd1f0;font-size:10px}
+    .yai-head button{width:32px;height:32px;border:1px solid #ffffff35;border-radius:9px;background:#ffffff12;color:#fff;font-size:17px}
+    .yai-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 13px;border-bottom:1px solid #eceef6;background:#fafaff}
+    .yai-controls select{width:100%;min-width:0;padding:8px 9px;border:1px solid #e1e4f0;border-radius:9px;background:#fff;color:#343b5d;font-size:11px}
+    #yai-messages{display:flex;flex:1;flex-direction:column;gap:11px;overflow-y:auto;padding:15px;background:linear-gradient(180deg,#fbfbff,#f6f7fc)}
+    .yai-msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+    .yai-msg.bot{align-self:flex-start;border:1px solid #e7e8f2;border-bottom-left-radius:5px;background:#fff;color:#29304d}
+    .yai-msg.user{align-self:flex-end;border-bottom-right-radius:5px;background:linear-gradient(120deg,#7058e8,#438ff0);color:#fff}
+    .yai-msg.error{border-color:#f0caca;background:#fff5f5;color:#a23d3d}
+    .yai-typing{align-self:flex-start;padding:10px 13px;border:1px solid #e7e8f2;border-radius:14px;background:#fff;color:#7b81a0;font-size:11px}
+    .yai-compose{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid #eceef6;background:#fff}
+    #yai-input{flex:1;min-width:0;max-height:100px;resize:none;padding:11px 12px;border:1px solid #e0e3ef;border-radius:13px;outline:none;color:#202847;font:12px/1.5 "DM Sans",sans-serif}
+    #yai-input:focus{border-color:#8065ff;box-shadow:0 0 0 3px #8065ff18}
+    #yai-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:12px;background:linear-gradient(120deg,#8065ff,#438ff0);color:#fff;font-size:17px;font-weight:800}
+    #yai-send:disabled{opacity:.5;cursor:not-allowed}
+    .yai-footnote{padding:0 13px 10px;color:#9298ad;background:#fff;font-size:9px;line-height:1.5;text-align:center}
+    @media(max-width:480px){#yatharth-ai-launch{right:14px;bottom:14px}#yatharth-ai-panel{right:7px;bottom:75px;width:calc(100vw - 14px);height: min(650px,calc(100dvh - 92px))}}
+
   </style>
 </head>
 <body class="loading">
@@ -531,5 +557,114 @@
       }, MAXIMUM_WAIT);
     })();
   </script>
+
+  <button id="yatharth-ai-launch" type="button" aria-label="Open Yatharth AI chat">
+    <span class="ai-spark" aria-hidden="true">✦</span><span>Ask Yatharth AI</span>
+  </button>
+  <section id="yatharth-ai-panel" class="yatharth-ai-widget" role="dialog" aria-label="Yatharth AI study assistant" aria-modal="false">
+    <div class="yai-head">
+      <div class="yai-logo" aria-hidden="true">YA</div>
+      <div class="yai-head-copy"><strong>YATHARTH AI</strong><small>AI Study Assistant · Hindi + English</small></div>
+      <button id="yai-new" type="button" title="New chat" aria-label="Start a new chat">↻</button>
+      <button id="yai-close" type="button" title="Close" aria-label="Close chat">×</button>
+    </div>
+    <div class="yai-controls">
+      <select id="yai-class" aria-label="Choose class"><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option></select>
+      <select id="yai-subject" aria-label="Choose subject"><option>General</option><option>Maths</option><option>Science</option><option>English</option><option>Hindi</option><option>Social Science</option><option>Computer</option></select>
+    </div>
+    <div id="yai-messages" aria-live="polite">
+      <div class="yai-msg bot">नमस्ते! मैं Yatharth AI हूँ। 📚<br>अपनी कक्षा और विषय चुनें, फिर पढ़ाई से जुड़ा सवाल पूछें।</div>
+    </div>
+    <form class="yai-compose" id="yai-form">
+      <textarea id="yai-input" rows="1" maxlength="2000" placeholder="अपना सवाल लिखें… / Ask a question…" aria-label="Your question"></textarea>
+      <button id="yai-send" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <div class="yai-footnote">AI से मिली जानकारी को अपनी पाठ्यपुस्तक से भी जाँचें। निजी जानकारी साझा न करें।</div>
+  </section>
+  <script>
+    (() => {
+      const launch = document.getElementById("yatharth-ai-launch");
+      const panel = document.getElementById("yatharth-ai-panel");
+      const close = document.getElementById("yai-close");
+      const newChat = document.getElementById("yai-new");
+      const form = document.getElementById("yai-form");
+      const input = document.getElementById("yai-input");
+      const send = document.getElementById("yai-send");
+      const messagesEl = document.getElementById("yai-messages");
+      const classSelect = document.getElementById("yai-class");
+      const subjectSelect = document.getElementById("yai-subject");
+      let messages = [];
+      let busy = false;
+
+      function addMessage(role, text, extraClass = "") {
+        const node = document.createElement("div");
+        node.className = "yai-msg " + (role === "assistant" ? "bot" : "user") + (extraClass ? " " + extraClass : "");
+        node.textContent = text;
+        messagesEl.appendChild(node);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return node;
+      }
+      function openPanel() {
+        panel.classList.add("open");
+        input.focus();
+      }
+      launch.addEventListener("click", openPanel);
+      close.addEventListener("click", () => panel.classList.remove("open"));
+      newChat.addEventListener("click", () => {
+        messages = [];
+        messagesEl.innerHTML = "";
+        addMessage("assistant", "नई चैट शुरू हो गई! 😊\nअपना अगला सवाल पूछें।");
+        input.focus();
+      });
+      input.addEventListener("input", () => {
+        input.style.height = "auto";
+        input.style.height = Math.min(input.scrollHeight, 100) + "px";
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const question = input.value.trim();
+        if (!question || busy) return;
+        if (question.length > 2000) return;
+        busy = true;
+        send.disabled = true;
+        input.value = "";
+        input.style.height = "auto";
+        addMessage("user", question);
+        messages.push({ role: "user", content: question });
+        const typing = document.createElement("div");
+        typing.className = "yai-typing";
+        typing.textContent = "Yatharth AI सोच रहा है…";
+        messagesEl.appendChild(typing);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              classLevel: classSelect.value,
+              subject: subjectSelect.value,
+              messages: messages.slice(-12)
+            })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || "अभी जवाब नहीं मिल पाया। कृपया थोड़ी देर बाद फिर कोशिश करें।");
+          const answer = String(data.reply || "").trim();
+          if (!answer) throw new Error("AI से खाली जवाब मिला। कृपया दोबारा कोशिश करें।");
+          messages.push({ role: "assistant", content: answer });
+          typing.remove();
+          addMessage("assistant", answer);
+        } catch (error) {
+          typing.remove();
+          addMessage("assistant", error.message || "कनेक्शन में समस्या है।", "error");
+          messages.pop();
+        } finally {
+          busy = false;
+          send.disabled = false;
+          input.focus();
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
