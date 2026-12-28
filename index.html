@@ -117,6 +117,25 @@
     @media(max-width:650px){.menu-btn{display:block}.nav-cta{display:none}.nav-links{display:none;position:absolute;top:74px;left:0;width:100%;padding:20px 5%;background:#0d1430;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid #ffffff18}.nav-links.open{display:flex}.hero{padding:70px 0}.hero h1{letter-spacing:-1px}.trust-grid{grid-template-columns:repeat(2,1fr);gap:22px}.class-grid,.subject-grid,.feature-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}.section{padding:60px 0}.footer-grid{grid-template-columns:1fr}.quiz{padding:21px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+    /* STUDENT PROGRESS DASHBOARD */
+    .student-dash{max-width:940px;margin:auto;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 50px #1b285012}
+    .student-profile{display:grid;grid-template-columns:1.2fr .8fr auto;gap:12px;align-items:end;margin-bottom:22px}
+    .student-profile label{display:block;margin-bottom:7px;color:#58617e;font-size:10px;font-weight:800;letter-spacing:.6px}
+    .student-profile input,.student-profile select{width:100%;padding:12px;border:1px solid #dfe3f0;border-radius:10px;background:#fafbff;color:var(--ink)}
+    .student-save,.student-export{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(120deg,#8065ff,#438ff0);color:#fff;font-size:11px;font-weight:800}
+    .student-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+    .student-metric{padding:17px 13px;border:1px solid var(--line);border-radius:13px;background:#fafbff}
+    .student-metric strong{display:block;font:800 25px Outfit,sans-serif;color:#5546bd}
+    .student-metric span{display:block;margin-top:5px;color:var(--muted);font-size:10px;font-weight:700}
+    .student-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+    .student-badge{padding:14px 10px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#f8f9fd;opacity:.48;filter:grayscale(1)}
+    .student-badge.earned{opacity:1;filter:none;border-color:#c9c1ff;background:#f4f1ff}
+    .student-badge b{display:block;font-size:24px}.student-badge strong{display:block;margin-top:6px;font-size:11px}.student-badge small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.4}
+    .student-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .student-foot p{color:var(--muted);font-size:10px;line-height:1.6}
+    @media(max-width:650px){.student-profile{grid-template-columns:1fr 1fr}.student-save{grid-column:1/-1}.student-metrics{grid-template-columns:repeat(2,1fr)}.student-badges{grid-template-columns:repeat(2,1fr)}}
+
     /* STUDY LIBRARY & BOARD PAPERS */
     .library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .library-card{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:15px;background:#fff}
@@ -259,7 +278,7 @@
       <a href="#home" class="brand">YATHARTH<span> LEARNS.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#about">About</a><a href="#faq">FAQ</a>
+        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#student-dashboard">Dashboard</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
       <a class="nav-cta" href="#classes">Start Learning ↗</a>
     </div>
@@ -423,6 +442,37 @@
 
     <section class="section"><div class="container"><div class="cta"><h2>Your Future Starts With Learning.</h2><p>Stay curious. Practise consistently. Keep moving forward.</p><a href="#classes" class="btn btn-primary">Start Your Journey ↗</a></div></div></section>
 
+
+
+    <section class="section section-soft" id="student-dashboard">
+      <div class="container">
+        <div class="section-head"><div class="kicker">YOUR LEARNING AT A GLANCE</div><h2>Student Progress Dashboard</h2><p>Track your practice, study goals and learning milestones in one place.</p></div>
+        <div class="student-dash">
+          <form id="studentProfileForm" class="student-profile">
+            <div><label for="studentNickname">DISPLAY NAME (OPTIONAL)</label><input id="studentNickname" maxlength="24" placeholder="Enter a nickname"></div>
+            <div><label for="studentClass">YOUR CLASS</label><select id="studentClass"><option value="9">Class 9</option><option value="10">Class 10</option></select></div>
+            <button class="student-save" type="submit">Save Profile</button>
+          </form>
+          <div id="studentGreeting" style="margin:0 0 15px;color:#59617d;font-size:13px;font-weight:700">Your learning journey starts here.</div>
+          <div class="student-metrics" aria-live="polite">
+            <div class="student-metric"><strong id="studentDays">0</strong><span>PRACTICE DAYS</span></div>
+            <div class="student-metric"><strong id="studentStreak">0</strong><span>CURRENT STREAK</span></div>
+            <div class="student-metric"><strong id="studentGoals">0/0</strong><span>GOALS COMPLETED</span></div>
+            <div class="student-metric"><strong id="studentCards">12</strong><span>FLASHCARDS</span></div>
+          </div>
+          <h3 style="font:800 17px Outfit,sans-serif;margin:23px 0 4px">Achievement Badges</h3>
+          <p style="color:var(--muted);font-size:11px">Earn badges by practising regularly and completing study goals.</p>
+          <div class="student-badges" id="studentBadges">
+            <div class="student-badge" data-badge="first"><b>🌱</b><strong>First Step</strong><small>Complete 1 practice day</small></div>
+            <div class="student-badge" data-badge="streak"><b>🔥</b><strong>On a Roll</strong><small>Reach a 3-day streak</small></div>
+            <div class="student-badge" data-badge="goals"><b>🎯</b><strong>Goal Getter</strong><small>Complete 5 study goals</small></div>
+            <div class="student-badge" data-badge="cards"><b>🧠</b><strong>Memory Builder</strong><small>Create 5 personal flashcards</small></div>
+          </div>
+          <div class="student-foot"><p id="studentStorageNote">Your progress is saved on this device only. Clearing browser data may erase it.</p><button class="student-export" id="studentExport" type="button">Export My Progress ↓</button></div>
+          <p id="studentMessage" role="status" style="margin-top:10px;color:#6554d8;font-size:11px"></p>
+        </div>
+      </div>
+    </section>
 
     <section class="section section-soft" id="study-planner">
       <div class="container">
@@ -1247,6 +1297,61 @@
         if($("flashSubject").value==="All"||$("flashSubject").value==="My Cards"||$("flashSubject").value===sub)updateDeck();else refreshStats();
       });
       refreshStats();updateDeck();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const PROFILE_KEY = "yatharth-student-profile-v1";
+      const DAILY_KEY = "yatharth-daily-practice-v1";
+      const PLANNER_KEY = "yatharth-study-planner-v1";
+      const FLASH_KEY = "yatharth-custom-flashcards-v1";
+      const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
+      let profile = safeRead(PROFILE_KEY);
+      if (!profile || typeof profile !== "object") profile = { nickname: "", classLevel: "9" };
+      $("studentNickname").value = typeof profile.nickname === "string" ? profile.nickname : "";
+      $("studentClass").value = profile.classLevel === "10" ? "10" : "9";
+      $("studentProfileForm").addEventListener("submit", event => {
+        event.preventDefault();
+        profile = { nickname: $("studentNickname").value.trim().slice(0,24), classLevel: $("studentClass").value };
+        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); $("studentMessage").textContent = "Profile saved on this device."; render(); }
+        catch (_) { $("studentMessage").textContent = "Browser storage is unavailable; profile could not be saved."; }
+      });
+      function render() {
+        const daily = safeRead(DAILY_KEY);
+        const history = daily && typeof daily === "object" && !Array.isArray(daily) ? daily : {};
+        const days = Object.keys(history).filter(k => /^\\d{4}-\\d{2}-\\d{2}$/.test(k)).length;
+        const today = new Date();
+        const keyFor = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+        const streakMap = new Set(Object.keys(history));
+        const check = new Date(); if (!streakMap.has(keyFor(check))) check.setDate(check.getDate()-1);
+        let streak = 0; for (let i=0;i<400 && streakMap.has(keyFor(check));i++){streak++;check.setDate(check.getDate()-1);}
+        const tasks = safeRead(PLANNER_KEY);
+        const taskList = Array.isArray(tasks) ? tasks : [];
+        const completed = taskList.filter(t=>t&&t.done===true).length;
+        const custom = safeRead(FLASH_KEY);
+        const customCount = Array.isArray(custom) ? custom.filter(c=>c&&typeof c.q==="string"&&typeof c.a==="string").length : 0;
+        $("studentDays").textContent = String(days);
+        $("studentStreak").textContent = String(streak);
+        $("studentGoals").textContent = completed+"/"+taskList.length;
+        $("studentCards").textContent = String(12+customCount);
+        $("studentGreeting").textContent = profile.nickname ? "Welcome back, "+profile.nickname+" · Class "+profile.classLevel : "Your Class "+profile.classLevel+" learning journey starts here.";
+        const earned = { first: days>=1, streak: streak>=3, goals: completed>=5, cards: customCount>=5 };
+        document.querySelectorAll("#studentBadges [data-badge]").forEach(el=>el.classList.toggle("earned",!!earned[el.dataset.badge]));
+      }
+      $("studentExport").addEventListener("click", () => {
+        const data = { exportedAt: new Date().toISOString(), profile: safeRead(PROFILE_KEY), dailyPractice: safeRead(DAILY_KEY)||{}, studyGoals: safeRead(PLANNER_KEY)||[], customFlashcards: safeRead(FLASH_KEY)||[] };
+        const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+        const url = URL.createObjectURL(blob); const link = document.createElement("a");
+        link.href = url; link.download = "yatharth-learns-progress.json"; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+        $("studentMessage").textContent = "Progress backup exported. Keep the file somewhere safe.";
+      });
+      const watch = new MutationObserver(() => render());
+      ["plannerList","dailyResult","flashCounter"].forEach(id=>{const el=$(id);if(el)watch.observe(el,{childList:true,subtree:true,characterData:true,attributes:true});});
+      window.addEventListener("storage",render);
+      render();
     })();
   </script>
 
