@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yatharthlearns-rambhayadav88588-coder.vercel.app/sitemap.xml
+Sitemap: https://yatharthlearns.vercel.app/sitemap.xml
