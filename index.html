@@ -1022,10 +1022,7 @@
         messagesEl.scrollTop = messagesEl.scrollHeight;
         return node;
       }
-      function openPanel() {
-        panel.classList.add("open");
-        input.focus();
-      }
+      function openPanel() { window.location.href = "/ai.html"; }
       launch.addEventListener("click", openPanel);
       close.addEventListener("click", () => panel.classList.remove("open"));
       newChat.addEventListener("click", () => {
