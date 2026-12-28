@@ -180,6 +180,38 @@
     .planner-note{margin-top:14px;color:var(--muted);font-size:10px;line-height:1.7}
     @media(max-width:650px){.planner-form{grid-template-columns:1fr 1fr}.planner-form input:first-child{grid-column:1/-1}.planner-add{grid-column:1/-1}.planner-task{align-items:flex-start}}
 
+  
+    /* DAILY PRACTICE + FLASHCARD STUDIO */
+    .learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 auto 24px;max-width:900px}
+    .learning-stat{padding:17px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .learning-stat span{display:block;color:var(--muted);font-size:10px;font-weight:700}
+    .learning-stat strong{display:block;margin-top:6px;color:#5141b4;font:800 27px Outfit,sans-serif}
+    .daily-wrap,.flash-wrap{max-width:900px;margin:auto;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 50px #1b285012}
+    .daily-top,.flash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .daily-pill{padding:8px 11px;border-radius:30px;background:#f0edff;color:#5b49c5;font-size:10px;font-weight:800}
+    .daily-progress{height:8px;background:#eceefa;border-radius:20px;overflow:hidden;margin:14px 0 22px}
+    .daily-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8065ff,#55b8ff);transition:width .2s}
+    .daily-question{font:700 19px/1.55 Outfit,sans-serif;margin:12px 0 17px;color:#172044}
+    .daily-option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid #e4e7f1;border-radius:11px;background:#fafbff;color:#202847;font-size:13px;line-height:1.5}
+    .daily-option:disabled{cursor:default}.daily-option.correct{background:#e9f8ef;border-color:#48b77d}.daily-option.wrong{background:#fff0f0;border-color:#e47b7b}
+    .daily-feedback{min-height:25px;margin:13px 0;color:#53607e;font-size:12px;line-height:1.7}
+    .daily-btn,.flash-btn{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(120deg,#8065ff,#438ff0);color:#fff;font-size:12px;font-weight:800}
+    .daily-btn:disabled{opacity:.45;cursor:not-allowed}
+    .daily-result{text-align:center;padding:22px;border-radius:14px;background:#f4f2ff}
+    .daily-result strong{display:block;color:#6554d8;font:800 38px Outfit,sans-serif;margin:8px}
+    .flash-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+    .flash-filters select,.flash-form input,.flash-form select{padding:11px 12px;border:1px solid #dfe3f0;border-radius:10px;background:#fbfcff;color:var(--ink);min-width:0}
+    .flash-card{min-height:220px;display:grid;place-items:center;text-align:center;padding:25px;border-radius:18px;background:radial-gradient(circle at top right,#4b61bd,#151e48 70%);color:#fff;cursor:pointer;box-shadow:0 18px 40px #17204422;user-select:none}
+    .flash-card small{display:block;color:#c9d2ff;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:17px}
+    .flash-card strong{font:700 clamp(19px,3vw,26px)/1.5 Outfit,sans-serif;max-width:620px}
+    .flash-card em{display:block;margin-top:18px;color:#c9d2ff;font-size:10px;font-style:normal}
+    .flash-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px 0}
+    .flash-secondary{padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#5141b4;font-size:12px;font-weight:800}
+    .flash-form{display:grid;grid-template-columns:1fr 1fr 150px auto;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+    .flash-form input{width:100%}.flash-form button{white-space:nowrap}
+    .flash-note{margin-top:12px;color:var(--muted);font-size:10px;line-height:1.7}
+    @media(max-width:650px){.learning-grid{grid-template-columns:1fr 1fr}.learning-stat:last-child{grid-column:1/-1}.daily-question{font-size:17px}.flash-form{grid-template-columns:1fr 1fr}.flash-form button{grid-column:1/-1}}
+
   </style>
 </head>
 <body class="loading">
@@ -205,7 +237,7 @@
       <a href="#home" class="brand">YATHARTH<span> LEARNS.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#study-planner">Study Planner</a><a href="#about">About</a><a href="#faq">FAQ</a>
+        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
       <a class="nav-cta" href="#classes">Start Learning ↗</a>
     </div>
@@ -366,6 +398,69 @@
           <div class="planner-list" id="plannerList" aria-live="polite"><div class="planner-empty">Your study plan is ready. Add your first goal above.</div></div>
           <div class="planner-actions"><span id="plannerMessage" style="color:var(--muted);font-size:10px">Your goals are saved only in this browser.</span><button class="planner-clear" id="plannerClear" type="button">Clear completed goals</button></div>
           <p class="planner-note">Tip: Break a large chapter into smaller tasks. No account or personal information is needed. Clearing browser data may remove this local study plan.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section-white" id="daily-practice">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">A FRESH CHALLENGE EVERY DAY</div>
+          <h2>Daily Practice Arena</h2>
+          <p>Attempt five quick questions, learn from explanations and build a steady study habit. A new set is selected each day.</p>
+        </div>
+        <div class="learning-grid" aria-label="Your learning statistics">
+          <div class="learning-stat"><span>DAILY PRACTICE DAYS</span><strong id="dashDays">0</strong></div>
+          <div class="learning-stat"><span>BEST PRACTICE STREAK</span><strong id="dashStreak">0</strong></div>
+          <div class="learning-stat"><span>SAVED FLASHCARDS</span><strong id="dashCards">12</strong></div>
+        </div>
+        <div class="daily-wrap">
+          <div class="daily-top"><strong style="font:800 18px Outfit,sans-serif">Today's 5 Questions</strong><span class="daily-pill" id="dailyDate"></span></div>
+          <div class="daily-progress" role="progressbar" aria-label="Daily practice progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="dailyProgress"><span id="dailyProgressBar"></span></div>
+          <div id="dailyPlay">
+            <div style="display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;font-weight:800"><span id="dailyCount">QUESTION 1 / 5</span><span id="dailySubject">MIXED SUBJECTS</span></div>
+            <div class="daily-question" id="dailyQuestion">Loading today's practice…</div>
+            <div id="dailyOptions"></div>
+            <div class="daily-feedback" id="dailyFeedback" aria-live="polite"></div>
+            <button class="daily-btn" id="dailyNext" type="button" hidden>Next Question →</button>
+          </div>
+          <div class="daily-result" id="dailyResult" hidden></div>
+          <p class="flash-note">Practice history is stored locally in this browser. It is not an official exam score or a public leaderboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="flashcards">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">ACTIVE RECALL • QUICK REVISION</div>
+          <h2>Flashcard Studio</h2>
+          <p>Revise key concepts with ready-made cards or create your own question-and-answer cards.</p>
+        </div>
+        <div class="flash-wrap">
+          <div class="flash-top"><strong style="font:800 18px Outfit,sans-serif">My Revision Deck</strong><span class="daily-pill" id="flashCounter">CARD 1 / 12</span></div>
+          <div class="flash-filters">
+            <select id="flashSubject" aria-label="Filter flashcards by subject">
+              <option value="All">All Subjects</option><option value="Science">Science</option><option value="Maths">Mathematics</option><option value="English">English</option><option value="Social Science">Social Science</option><option value="Hindi">Hindi</option><option value="Computer">Computer</option><option value="My Cards">My Cards</option>
+            </select>
+            <select id="flashClass" aria-label="Filter flashcards by class"><option value="All">All Classes</option><option value="9">Class 9</option><option value="10">Class 10</option></select>
+          </div>
+          <button class="flash-card" id="flashCard" type="button" aria-label="Flip flashcard to reveal answer">
+            <span><small id="flashSide">QUESTION • TAP TO FLIP</small><strong id="flashText">What is the basic unit of life?</strong><em id="flashHint">Tap to reveal the answer</em></span>
+          </button>
+          <div class="flash-controls">
+            <button class="flash-secondary" id="flashPrev" type="button">← Previous</button>
+            <button class="flash-btn" id="flashFlip" type="button">Reveal Answer</button>
+            <button class="flash-secondary" id="flashNext" type="button">Next →</button>
+          </div>
+          <form class="flash-form" id="flashForm">
+            <input id="flashNewQ" maxlength="180" placeholder="Your question" aria-label="New flashcard question" required>
+            <input id="flashNewA" maxlength="300" placeholder="Your answer" aria-label="New flashcard answer" required>
+            <select id="flashNewSubject" aria-label="New flashcard subject"><option>Science</option><option>Maths</option><option>English</option><option>Social Science</option><option>Hindi</option><option>Computer</option></select>
+            <button class="flash-btn" type="submit">＋ Add Card</button>
+          </form>
+          <p class="flash-note" id="flashMessage" aria-live="polite">Your custom cards are saved only in this browser. Up to 40 custom cards can be stored.</p>
         </div>
       </div>
     </section>
@@ -809,6 +904,138 @@
         document.getElementById("plannerMessage").textContent = "Completed goals cleared.";
       });
       render();
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const DAILY_KEY = "yatharth-daily-practice-v1";
+      const FLASH_KEY = "yatharth-custom-flashcards-v1";
+      const $ = id => document.getElementById(id);
+      const dateKey = new Date().toLocaleDateString("en-CA");
+      const dailyDate = $("dailyDate");
+      dailyDate.textContent = new Date().toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+      const bank = [
+        {s:"Science",q:"Which particle has a negative electric charge?",o:["Proton","Neutron","Electron","Nucleus"],a:2,e:"An electron carries a negative electric charge."},
+        {s:"Science",q:"What is the process by which plants make food using sunlight?",o:["Respiration","Photosynthesis","Transpiration","Digestion"],a:1,e:"Photosynthesis uses light energy to make glucose from carbon dioxide and water."},
+        {s:"Science",q:"What is the SI unit of work?",o:["Newton","Joule","Watt","Pascal"],a:1,e:"Work is measured in joules (J)."},
+        {s:"Science",q:"Which gas is most abundant in Earth's atmosphere?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:2,e:"Nitrogen makes up about 78% of dry air."},
+        {s:"Maths",q:"What is the value of (a + b)²?",o:["a² + b²","a² + 2ab + b²","a² − 2ab + b²","2a + 2b"],a:1,e:"Using the identity (a+b)² = a² + 2ab + b²."},
+        {s:"Maths",q:"What is the sum of the interior angles of a quadrilateral?",o:["180°","270°","360°","540°"],a:2,e:"A quadrilateral can be divided into two triangles: 2 × 180° = 360°."},
+        {s:"Maths",q:"The roots of x² − 5x + 6 = 0 are…",o:["1 and 6","2 and 3","−2 and −3","−1 and −6"],a:1,e:"Factorise: (x−2)(x−3)=0, so x=2 or x=3."},
+        {s:"English",q:"Choose the antonym of 'ancient'.",o:["Old","Historic","Modern","Traditional"],a:2,e:"Modern means belonging to the present or recent times."},
+        {s:"English",q:"Which part of speech describes a noun?",o:["Adverb","Adjective","Conjunction","Preposition"],a:1,e:"An adjective describes or modifies a noun or pronoun."},
+        {s:"Social Science",q:"Which latitude is called the Equator?",o:["0°","23½° N","66½° S","90°"],a:0,e:"The Equator is the imaginary line at 0° latitude."},
+        {s:"Social Science",q:"The Constitution of India came into effect on…",o:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,e:"India became a republic when the Constitution came into effect on 26 January 1950."},
+        {s:"Hindi",q:"‘जल’ का एक पर्यायवाची शब्द है—",o:["अग्नि","नीर","पवन","गगन"],a:1,e:"‘नीर’ जल का पर्यायवाची शब्द है।"},
+        {s:"Hindi",q:"‘दिन’ का विलोम शब्द क्या है?",o:["सुबह","प्रकाश","रात","समय"],a:2,e:"‘दिन’ का विलोम ‘रात’ है।"},
+        {s:"Computer",q:"What does URL stand for?",o:["Uniform Resource Locator","Universal Record Link","User Route List","Unified Reference Language"],a:0,e:"A URL is the address used to locate a resource on the web."},
+        {s:"Computer",q:"Which practice helps protect an online account?",o:["Reusing one simple password","Sharing OTPs","Using unique strong passwords","Posting passwords publicly"],a:2,e:"Unique, strong passwords reduce the risk of account compromise."}
+      ];
+      function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v===null?fallback:v;}catch(_){return fallback;}}
+      function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+      let history=readStore(DAILY_KEY,{});
+      if(!history||typeof history!=="object"||Array.isArray(history))history={};
+      function streakCount(){
+        let count=0,d=new Date();
+        if(!history[dateKey])d.setDate(d.getDate()-1);
+        for(let i=0;i<400;i++){const k=d.toLocaleDateString("en-CA");if(!history[k])break;count++;d.setDate(d.getDate()-1);}
+        return count;
+      }
+      function refreshStats(){
+        $("dashDays").textContent=Object.keys(history).length;
+        $("dashStreak").textContent=streakCount();
+        $("dashCards").textContent=String(12+customCards.length);
+      }
+      let seed=Number(dateKey.replace(/-/g,""))||1;
+      function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+      const today=bank.slice().sort(()=>random()-.5).slice(0,5);
+      let qi=0,score=0,answered=false;
+      function showQuestion(){
+        const q=today[qi];answered=false;
+        $("dailyCount").textContent="QUESTION "+(qi+1)+" / 5";
+        $("dailySubject").textContent=q.s.toUpperCase();
+        $("dailyQuestion").textContent=q.q;
+        $("dailyFeedback").textContent="";
+        $("dailyNext").hidden=true;
+        $("dailyProgressBar").style.width=(qi/5*100)+"%";
+        $("dailyProgress").setAttribute("aria-valuenow",String(qi));
+        const opts=$("dailyOptions");opts.replaceChildren();
+        q.o.forEach((choice,i)=>{const b=document.createElement("button");b.type="button";b.className="daily-option";b.textContent=String.fromCharCode(65+i)+". "+choice;b.addEventListener("click",()=>answer(i,b));opts.appendChild(b);});
+      }
+      function answer(choice,button){
+        if(answered)return;answered=true;const q=today[qi];
+        [...$("dailyOptions").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});
+        if(choice===q.a){score++;$("dailyFeedback").textContent="✓ Correct! "+q.e;}
+        else{button.classList.add("wrong");$("dailyFeedback").textContent="Not quite. Correct answer: "+q.o[q.a]+". "+q.e;}
+        $("dailyNext").textContent=qi===4?"Finish Practice":"Next Question →";$("dailyNext").hidden=false;
+      }
+      function finish(){
+        history[dateKey]={score, total:5, completedAt:Date.now()};
+        if(!writeStore(DAILY_KEY,history))$("dailyResult").insertAdjacentHTML("beforeend","<p>Progress could not be saved in this browser.</p>");
+        $("dailyPlay").hidden=true;$("dailyResult").hidden=false;
+        $("dailyProgressBar").style.width="100%";$("dailyProgress").setAttribute("aria-valuenow","5");
+        $("dailyResult").innerHTML="<div>TODAY'S PRACTICE COMPLETE</div><strong>"+score+" / 5</strong><b>"+(score===5?"Perfect score!":score>=3?"Good work. Keep revising!":"Keep practising — progress comes with practice.")+"</b><p style='margin-top:10px;color:var(--muted);font-size:12px'>Come back tomorrow for a fresh set of questions.</p><button class='daily-btn' id='dailyReview' type='button' style='margin-top:14px'>Review Today's Questions</button>";
+        $("dailyReview").addEventListener("click",()=>{qi=0;score=0;$("dailyResult").hidden=true;$("dailyPlay").hidden=false;showQuestion();});
+        refreshStats();
+      }
+      $("dailyNext").addEventListener("click",()=>{if(qi<4){qi++;showQuestion();}else finish();});
+      if(history[dateKey]){
+        $("dailyPlay").hidden=true;$("dailyResult").hidden=false;
+        $("dailyProgressBar").style.width="100%";$("dailyProgress").setAttribute("aria-valuenow","5");
+        $("dailyResult").innerHTML="<div>YOU HAVE PRACTISED TODAY</div><strong>"+history[dateKey].score+" / 5</strong><b>Daily goal completed</b><p style='margin-top:10px;color:var(--muted);font-size:12px'>Your next fresh challenge will be available tomorrow.</p><button class='daily-btn' id='dailyReview' type='button' style='margin-top:14px'>Review Today's Questions</button>";
+        $("dailyReview").addEventListener("click",()=>{qi=0;score=0;$("dailyResult").hidden=true;$("dailyPlay").hidden=false;showQuestion();});
+      }else showQuestion();
+
+      const starter=[
+        {s:"Science",c:"9",q:"What is the basic unit of life?",a:"The cell is the basic structural and functional unit of life."},
+        {s:"Maths",c:"9",q:"What is the value of π approximately?",a:"π is approximately 3.14159."},
+        {s:"English",c:"9",q:"What is a synonym?",a:"A word that has the same or nearly the same meaning as another word."},
+        {s:"Social Science",c:"9",q:"What is democracy?",a:"A form of government in which people choose their representatives through elections."},
+        {s:"Hindi",c:"9",q:"‘सूर्य’ का एक पर्यायवाची लिखिए।",a:"रवि, भानु या आदित्य।"},
+        {s:"Science",c:"10",q:"What is the SI unit of electric current?",a:"Ampere (A)."},
+        {s:"Maths",c:"10",q:"What is the quadratic formula?",a:"For ax² + bx + c = 0, x = (−b ± √(b²−4ac)) / 2a."},
+        {s:"English",c:"10",q:"What is a metaphor?",a:"A figure of speech that describes one thing as another to suggest a similarity."},
+        {s:"Social Science",c:"10",q:"What is federalism?",a:"A system of government in which power is divided between different levels of government."},
+        {s:"Hindi",c:"10",q:"‘उत्थान’ का विलोम शब्द क्या है?",a:"पतन।"},
+        {s:"Computer",c:"9",q:"What does CPU stand for?",a:"Central Processing Unit."},
+        {s:"Computer",c:"10",q:"What is an algorithm?",a:"A finite, step-by-step set of instructions to solve a problem."}
+      ];
+      let customCards=readStore(FLASH_KEY,[]);
+      if(!Array.isArray(customCards))customCards=[];
+      customCards=customCards.filter(c=>c&&typeof c.q==="string"&&typeof c.a==="string"&&typeof c.s==="string").slice(0,40);
+      let deck=[],fi=0,flipped=false;
+      function updateDeck(){
+        const subject=$("flashSubject").value,cl=$("flashClass").value;
+        const all=starter.concat(customCards.map(c=>({...c,custom:true})));
+        deck=all.filter(c=>(subject==="All"||(subject==="My Cards"?c.custom:c.s===subject))&&(cl==="All"||c.c===cl||c.custom));
+        fi=0;flipped=false;renderCard();refreshStats();
+      }
+      function renderCard(){
+        if(!deck.length){$("flashSide").textContent="NO CARDS";$("flashText").textContent="No cards in this filter yet. Add your own below."; $("flashHint").textContent="Choose another subject or create a card";$("flashCounter").textContent="0 CARDS";$("flashFlip").disabled=true;return;}
+        $("flashFlip").disabled=false;const c=deck[fi];
+        $("flashSide").textContent=flipped?"ANSWER • "+c.s.toUpperCase():"QUESTION • "+c.s.toUpperCase();
+        $("flashText").textContent=flipped?c.a:c.q;
+        $("flashHint").textContent=flipped?"Tap to see the question":"Tap to reveal the answer";
+        $("flashCounter").textContent="CARD "+(fi+1)+" / "+deck.length;
+        $("flashFlip").textContent=flipped?"Show Question":"Reveal Answer";
+      }
+      function flip(){if(!deck.length)return;flipped=!flipped;renderCard();}
+      $("flashCard").addEventListener("click",flip);$("flashFlip").addEventListener("click",flip);
+      $("flashPrev").addEventListener("click",()=>{if(!deck.length)return;fi=(fi-1+deck.length)%deck.length;flipped=false;renderCard();});
+      $("flashNext").addEventListener("click",()=>{if(!deck.length)return;fi=(fi+1)%deck.length;flipped=false;renderCard();});
+      $("flashSubject").addEventListener("change",updateDeck);$("flashClass").addEventListener("change",updateDeck);
+      $("flashForm").addEventListener("submit",e=>{
+        e.preventDefault();const q=$("flashNewQ").value.trim(),a=$("flashNewA").value.trim(),sub=$("flashNewSubject").value;
+        if(!q||!a)return;
+        if(customCards.length>=40){$("flashMessage").textContent="You can save up to 40 custom cards. Remove some from browser storage to add more.";return;}
+        customCards.push({q,a,s:sub,c:"custom"});
+        if(!writeStore(FLASH_KEY,customCards)){customCards.pop();$("flashMessage").textContent="Browser storage is unavailable. Your card could not be saved.";return;}
+        $("flashForm").reset();$("flashMessage").textContent="Your card has been saved on this device.";
+        if($("flashSubject").value==="All"||$("flashSubject").value==="My Cards"||$("flashSubject").value===sub)updateDeck();else refreshStats();
+      });
+      refreshStats();updateDeck();
     })();
   </script>
 
