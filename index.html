@@ -253,6 +253,16 @@
     .mock-result{margin-top:18px;padding:20px;border-radius:16px;background:#f4f7fb;color:#18263a}
     .mock-review{margin-top:14px;border-top:1px solid #dce3ec;padding-top:12px}
     @media(max-width:700px){.mock-layout{grid-template-columns:1fr}.mock-navgrid{grid-template-columns:repeat(6,1fr)}}
+
+    /* FLOATING STUDENT ACCESS + LEARNER HEADER */
+    .learner-top{display:none;align-items:center;gap:7px;padding:8px 12px;border:1px solid #ded9ff;border-radius:999px;background:#f5f2ff;color:#5140b5;font-size:11px;font-weight:800;white-space:nowrap}
+    .learner-top.visible{display:inline-flex}
+    .learner-top .learner-avatar{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e5dfff;font-size:12px}
+    .student-float-link{position:fixed;z-index:999;right:18px;bottom:20px;display:flex;align-items:center;gap:9px;padding:13px 18px;border:0;border-radius:999px;background:linear-gradient(120deg,#7355e8,#3788ee);color:#fff;text-decoration:none;font-size:12px;font-weight:900;box-shadow:0 9px 28px #4d4ca755;transition:transform .2s,box-shadow .2s}
+    .student-float-link:hover{transform:translateY(-3px);box-shadow:0 13px 32px #4d4ca777}
+    .student-float-link .float-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff2b;font-size:14px}
+    @media(max-width:700px){.learner-top{order:4;margin:8px 0 0}.student-float-link{right:12px;bottom:14px;padding:12px 15px}}
+
 </style>
 </head>
 <body class="loading">
@@ -280,7 +290,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#student-dashboard">Dashboard</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
-      <a class="nav-cta" href="#classes">Start Learning ↗</a>
+      <span class="learner-top" id="learnerTop"><span class="learner-avatar">👤</span><span id="learnerTopName"></span></span><a class="nav-cta" href="#classes">Start Learning ↗</a>
     </div>
   </header>
 
@@ -449,9 +459,9 @@
         <div class="section-head"><div class="kicker">YOUR LEARNING AT A GLANCE</div><h2>Student Progress Dashboard</h2><p>Track your practice, study goals and learning milestones in one place.</p></div>
         <div class="student-dash">
           <form id="studentProfileForm" class="student-profile">
-            <div><label for="studentNickname">DISPLAY NAME (OPTIONAL)</label><input id="studentNickname" maxlength="24" placeholder="Enter a nickname"></div>
+            <div><label for="studentNickname">LEARNER NAME</label><input id="studentNickname" maxlength="24" placeholder="Enter your name" autocomplete="name" required></div>
             <div><label for="studentClass">YOUR CLASS</label><select id="studentClass"><option value="9">Class 9</option><option value="10">Class 10</option></select></div>
-            <button class="student-save" type="submit">Save Profile</button>
+            <button class="student-save" type="submit">Sign Up / Save Profile</button>
           </form>
           <div id="studentGreeting" style="margin:0 0 15px;color:#59617d;font-size:13px;font-weight:700">Your learning journey starts here.</div>
           <div class="student-metrics" aria-live="polite">
@@ -1315,9 +1325,14 @@
       $("studentClass").value = profile.classLevel === "10" ? "10" : "9";
       $("studentProfileForm").addEventListener("submit", event => {
         event.preventDefault();
-        profile = { nickname: $("studentNickname").value.trim().slice(0,24), classLevel: $("studentClass").value };
-        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); $("studentMessage").textContent = "Profile saved on this device."; render(); }
+        const learnerName = $("studentNickname").value.trim().replace(/\\s+/g," ").slice(0,24);
+        if (!learnerName) { $("studentMessage").textContent = "Please enter your learner name to sign up."; $("studentNickname").focus(); return; }
+        profile = { nickname: learnerName, classLevel: $("studentClass").value, registered: true };
+        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); $("studentMessage").textContent = "Welcome to Yatharth Learns, "+learnerName+"! Your learner profile is saved on this device."; render(); }
         catch (_) { $("studentMessage").textContent = "Browser storage is unavailable; profile could not be saved."; }
+      });
+      $("studentFloatLink").addEventListener("click", () => {
+        if (!profile.nickname) setTimeout(()=>$("studentNickname").focus(),350);
       });
       function render() {
         const daily = safeRead(DAILY_KEY);
@@ -1337,7 +1352,10 @@
         $("studentStreak").textContent = String(streak);
         $("studentGoals").textContent = completed+"/"+taskList.length;
         $("studentCards").textContent = String(12+customCount);
-        $("studentGreeting").textContent = profile.nickname ? "Welcome back, "+profile.nickname+" · Class "+profile.classLevel : "Your Class "+profile.classLevel+" learning journey starts here.";
+        $("studentGreeting").textContent = profile.nickname ? "Welcome back, "+profile.nickname+" · Class "+profile.classLevel : "Create your learner profile to get started.";
+        const top = $("learnerTop");
+        if (profile.nickname) { $("learnerTopName").textContent = "Hi, "+profile.nickname; top.classList.add("visible"); $("studentFloatText").textContent = "My Dashboard"; }
+        else { top.classList.remove("visible"); $("studentFloatText").textContent = "Student Sign Up"; }
         const earned = { first: days>=1, streak: streak>=3, goals: completed>=5, cards: customCount>=5 };
         document.querySelectorAll("#studentBadges [data-badge]").forEach(el=>el.classList.toggle("earned",!!earned[el.dataset.badge]));
       }
@@ -1355,5 +1373,6 @@
     })();
   </script>
 
+<a class="student-float-link" id="studentFloatLink" href="#student-dashboard"><span class="float-icon">🎓</span><span id="studentFloatText">Student Sign Up</span></a>
 </body>
 </html>
