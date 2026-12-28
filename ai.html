@@ -101,7 +101,12 @@ body{background:linear-gradient(135deg,#080f1c,#0b1726 58%,#101b2b);color:var(--
 </div>
 <script>
 (()=> {
-const $=id=>document.getElementById(id), profileKey="yatharth-student-profile-v1";\nlet learnerProfile=null;try{learnerProfile=JSON.parse(localStorage.getItem(profileKey)||"null")}catch{}\nconst learnerName=learnerProfile&&typeof learnerProfile.nickname==="string"&&learnerProfile.nickname.trim()?learnerProfile.nickname.trim():"Learner";\n$("learnerName").textContent=learnerName;$("welcomeName").textContent=learnerName+"!";$("learnerAvatar").textContent=learnerName.charAt(0).toUpperCase();\nif(learnerProfile&&learnerProfile.classLevel){const level=String(learnerProfile.classLevel);if(level==="9"||level==="10")$("classSelect").value="Class "+level;}\nconst messages=[], views=["chat","dashboard","tasks","calendar","notes","integrations","settings"];
+const $=id=>document.getElementById(id), profileKey="yatharth-student-profile-v1";
+let learnerProfile=null;try{learnerProfile=JSON.parse(localStorage.getItem(profileKey)||"null")}catch{}
+const learnerName=learnerProfile&&typeof learnerProfile.nickname==="string"&&learnerProfile.nickname.trim()?learnerProfile.nickname.trim():"Learner";
+$("learnerName").textContent=learnerName;$("welcomeName").textContent=learnerName+"!";$("learnerAvatar").textContent=learnerName.charAt(0).toUpperCase();
+if(learnerProfile&&learnerProfile.classLevel){const level=String(learnerProfile.classLevel);if(level==="9"||level==="10")$("classSelect").value="Class "+level;}
+const messages=[], views=["chat","dashboard","tasks","calendar","notes","integrations","settings"];
 function showView(name){if(!views.includes(name))return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumb").textContent=name.charAt(0).toUpperCase()+name.slice(1);if(name==="dashboard")renderStats();}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
