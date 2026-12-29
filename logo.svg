@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Yatharth Learns logo</title><desc id="desc">Gold YL crest with crown, laurel branches, an open book and Yatharth Learns name.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a8"/><stop offset=".28" stop-color="#f6c84d"/><stop offset=".58" stop-color="#b87512"/><stop offset=".82" stop-color="#ffe58a"/><stop offset="1" stop-color="#c58a22"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10265c"/><stop offset="1" stop-color="#030817"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="256" cy="256" r="239" fill="url(#blue)" stroke="#1475dc" stroke-width="8"/>
+<circle cx="256" cy="256" r="222" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<circle cx="256" cy="256" r="207" fill="none" stroke="#f6d36c" stroke-opacity=".42" stroke-width="2"/>
+<g fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+ <path d="M85 326 C54 278 63 220 99 177 M99 177l-22-2 8 24 M99 177l-3-25 19 14 M99 177c24 18 31 41 31 64 M91 232l-21-8 4 23 M110 274l-23-3 12 19"/>
+ <path d="M427 326c31-48 22-106-14-149 M413 177l22-2-8 24 M413 177l3-25-19 14 M413 177c-24 18-31 41-31 64 M421 232l21-8-4 23 M402 274l23-3-12 19"/>
+</g>
+<g fill="url(#gold)" stroke="#fff0a4" stroke-width="2" filter="url(#glow)">
+ <path d="M188 115l-22-42 48 27 42-49 42 49 48-27-22 42z"/>
+ <path d="M188 115h136l-12 24H200z"/>
+ <circle cx="166" cy="72" r="7"/><circle cx="256" cy="51" r="8"/><circle cx="346" cy="72" r="7"/>
+</g>
+<text x="256" y="278" text-anchor="middle" font-family="Georgia,serif" font-size="148" font-weight="bold" fill="url(#gold)" stroke="#fff0a4" stroke-width="1.5">YL</text>
+<path d="M115 290 Q255 337 397 260" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+<g transform="translate(150 326)">
+ <path d="M0 10Q49 -3 106 22Q163 -3 212 10V62Q160 46 106 72Q52 46 0 62z" fill="#f8f0d1" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M106 22v50M10 20q43-7 86 13M202 20q-43-7-86 13" fill="none" stroke="#b47a1d" stroke-width="3"/>
+</g>
+<path d="M74 402Q256 454 438 402L420 468H92z" fill="url(#gold)" stroke="#fff0a4" stroke-width="3"/>
+<text x="256" y="432" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#08132f">YATHARTH</text>
+<text x="256" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="5" fill="#08132f">LEARNS</text>
+</svg>
