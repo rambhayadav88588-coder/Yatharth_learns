@@ -251,8 +251,14 @@
     .student-float-link:hover{transform:translateY(-3px);box-shadow:0 13px 32px #4d4ca777}
     .student-float-link .float-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffffff2b;font-size:14px}
     @media(max-width:700px){.learner-top{order:4;margin:8px 0 0}.student-float-link{right:14px;bottom:82px;padding:12px 15px}}
-    /* On phones, keep access links in normal page flow so they never cover page content. */
-    @media(max-width:700px){.ai-dashboard-link,.student-float-link{position:static!important;inset:auto!important;display:flex;width:max-content;max-width:calc(100% - 28px);margin:10px auto;padding:11px 15px;box-sizing:border-box;z-index:auto}.ai-dashboard-link{margin-top:18px}.student-float-link{font-size:12px}}
+    /* Restore the floating access buttons on desktop and mobile. */
+    .ai-dashboard-link{position:fixed;right:22px;bottom:22px;z-index:1500}
+    .student-float-link{position:fixed;right:22px;bottom:92px;z-index:1499}
+    @media(max-width:700px){
+      .ai-dashboard-link{position:fixed!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:auto!important;margin:0!important;z-index:1500;padding:11px 14px;font-size:12px}
+      .student-float-link{position:fixed!important;right:12px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;left:auto!important;margin:0!important;z-index:1499;padding:11px 14px;font-size:12px}
+      body{padding-bottom:145px}
+    }
 
 </style>
 </head>
