@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Yatharth Learns",
+  "short_name": "Yatharth",
+  "description": "Learn smarter with Yatharth Learns — notes, quizzes and study tools for Classes 9 and 10.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071735",
+  "theme_color": "#071735",
+  "icons": [
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
