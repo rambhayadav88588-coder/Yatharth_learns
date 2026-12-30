@@ -260,6 +260,18 @@
       body{padding-bottom:145px}
     }
 
+    /* SAVED RESOURCES */
+    .saved-panel{margin:24px auto 0;padding:20px;border:1px solid #dcdff0;border-radius:16px;background:#fff}
+    .saved-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .saved-panel-head h3{font:800 17px Outfit,sans-serif;color:var(--ink)}
+    .saved-count{font-size:11px;font-weight:800;color:#6554d8;background:#f0edff;padding:7px 10px;border-radius:20px}
+    .save-resource{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 11px;border:1px solid #dcd8ff;border-radius:9px;background:#f5f3ff;color:#5e4bc8;font-size:11px;font-weight:800}
+    .save-resource[aria-pressed="true"]{background:#e9f8ef;border-color:#a7dfbf;color:#24734a}
+    .saved-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+    .saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fafbff;font-size:12px}
+    .saved-item a{font-weight:700;color:#5141b4}.saved-remove{border:0;background:transparent;color:#a04455;font-size:11px;font-weight:800;padding:5px}
+    .saved-empty{font-size:12px;color:var(--muted);line-height:1.7}
+
 </style>
 </head>
 <body class="loading">
@@ -346,6 +358,10 @@
         <article class="resource" data-search="study routine learning tips"><div class="r-icon">📊</div><h3>Study Guidance</h3><p>Build a consistent and organised study routine.</p><a href="#notes">Open Study Library →</a></article>
         <p class="no-results" id="noResults">No matching resources found. Try another search.</p>
       </div>
+      <section class="saved-panel" aria-labelledby="savedResourcesTitle">
+        <div class="saved-panel-head"><h3 id="savedResourcesTitle">🔖 My Saved Resources</h3><span class="saved-count" id="savedResourceCount">0 saved</span></div>
+        <div class="saved-list" id="savedResourceList" aria-live="polite"><p class="saved-empty">Save a study resource above and it will appear here on this device.</p></div>
+      </section>
     </div></section>
 
     <section class="section" id="features"><div class="container">
@@ -1266,6 +1282,74 @@
 })();
 </script>
 
+<script>
+  // Saved Resources: data remains in this browser only.
+  (() => {
+    const KEY = "yatharth-saved-resources-v1";
+    const list = document.getElementById("savedResourceList");
+    const count = document.getElementById("savedResourceCount");
+    if (!list || !count) return;
+    const cards = [...document.querySelectorAll("#resourceGrid .resource")];
+    const read = () => {
+      try {
+        const value = JSON.parse(localStorage.getItem(KEY) || "[]");
+        return Array.isArray(value) ? value.filter(x => x && typeof x.title === "string" && typeof x.href === "string") : [];
+      } catch (_) { return []; }
+    };
+    let saved = read();
+    const keyOf = item => item.title + "|" + item.href;
+    function render() {
+      const keys = new Set(saved.map(keyOf));
+      cards.forEach(card => {
+        const link = card.querySelector("a");
+        if (!link) return;
+        const item = { title: card.querySelector("h3")?.textContent.trim() || "Study resource", href: link.getAttribute("href") || "#resources" };
+        let button = card.querySelector(".save-resource");
+        if (!button) {
+          button = document.createElement("button");
+          button.type = "button";
+          button.className = "save-resource";
+          link.insertAdjacentElement("afterend", button);
+          button.addEventListener("click", () => toggle(item));
+        }
+        const active = keys.has(keyOf(item));
+        button.textContent = active ? "✓ Saved" : "＋ Save for later";
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("aria-label", (active ? "Remove " : "Save ") + item.title);
+      });
+      count.textContent = saved.length + " saved";
+      list.replaceChildren();
+      if (!saved.length) {
+        const empty = document.createElement("p");
+        empty.className = "saved-empty";
+        empty.textContent = "No saved resources yet. Use “Save for later” on any study resource above.";
+        list.appendChild(empty);
+        return;
+      }
+      saved.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "saved-item";
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.title;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "saved-remove";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => toggle(item));
+        row.append(link, remove);
+        list.appendChild(row);
+      });
+    }
+    function toggle(item) {
+      const exists = saved.some(x => keyOf(x) === keyOf(item));
+      const next = exists ? saved.filter(x => keyOf(x) !== keyOf(item)) : [...saved, item];
+      try { localStorage.setItem(KEY, JSON.stringify(next)); saved = next; render(); }
+      catch (_) { count.textContent = "Storage unavailable"; }
+    }
+    render();
+  })();
+</script>
 <a class="student-float-link" id="studentFloatLink" href="#student-dashboard"><span class="float-icon">🎓</span><span id="studentFloatText">Student Sign Up</span></a>
 </body>
 </html>
