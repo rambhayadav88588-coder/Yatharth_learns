@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071735">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="apple-touch-icon" href="/logo.svg">
   <meta property="og:type" content="website">
@@ -69,6 +70,7 @@
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:12px 18px;font-weight:800;font-size:13px}
     .nav-cta,.btn-primary{color:#fff;background:linear-gradient(120deg,#8065ff,#438ff0);box-shadow:0 9px 24px #6558e533}
     .menu-btn{display:none;background:none;color:#fff;font-size:25px}
+    .install-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #8c7cff88;border-radius:10px;padding:10px 13px;background:linear-gradient(120deg,#7058e8,#348edb);color:#fff;font-size:11px;font-weight:800;box-shadow:0 7px 20px #6558e533;white-space:nowrap}.install-app-btn:focus-visible{outline:3px solid #a99aff;outline-offset:3px}
     /* HERO */
     .hero{position:relative;overflow:hidden;padding:100px 0 88px;color:#fff;background:linear-gradient(125deg,#0c1330 0%,#1c2858 58%,#40378b 100%)}
     .hero:before{content:"";position:absolute;width:430px;height:430px;right:-160px;top:-200px;border-radius:50%;background:#8970ff2b;filter:blur(5px)}
@@ -315,6 +317,7 @@
         <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#student-dashboard">Dashboard</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
       <span class="learner-top" id="learnerTop"><span class="learner-avatar">👤</span><span id="learnerTopName"></span></span><a class="nav-cta" href="#classes">Start Learning ↗</a>
+      <button class="install-app-btn" id="installAppButton" type="button" aria-label="Install Yatharth Learns on this device">↓ Install App</button>
     </div>
   </header>
 
@@ -1405,5 +1408,45 @@
   })();
 </script>
 <a class="student-float-link" id="studentFloatLink" href="#student-dashboard"><span class="float-icon">🎓</span><span id="studentFloatText">Student Sign Up</span></a>
+
+<script>
+  // Installable Progressive Web App support.
+  (() => {
+    const installButton = document.getElementById("installAppButton");
+    if (!installButton) return;
+    let installPrompt = null;
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone) { installButton.hidden = true; return; }
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+      installButton.textContent = "↓ Install App";
+    });
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+    installButton.addEventListener("click", async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        return;
+      }
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      alert(isIOS
+        ? "Safari में Share बटन दबाएँ, फिर ‘Add to Home Screen’ चुनें।"
+        : "Chrome के ⋮ मेन्यू में ‘Install app’ या ‘Add to Home screen’ चुनें। अगर विकल्प नहीं दिखता, तो पेज को HTTPS पर खोलकर कुछ देर बाद फिर कोशिश करें।");
+    });
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(error => {
+          console.warn("Yatharth Learns offline support could not be enabled.", error);
+        });
+      }, { once: true });
+    }
+  })();
+</script>
 </body>
 </html>
