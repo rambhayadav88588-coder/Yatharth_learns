@@ -119,6 +119,17 @@
     .qb-feedback{min-height:26px;margin:14px 0;color:#53607e;font-size:12px;line-height:1.7}
     .qb-result{text-align:center;padding:20px;border-radius:15px;background:#f4f2ff}.qb-result strong{display:block;font:800 34px Outfit;color:#6554d8;margin:8px}
     @media(max-width:650px){.qb-filters{grid-template-columns:1fr}.qb-question{font-size:17px}}
+
+    /* YATHARTH QUEST — gamified learning arena */
+    .quest-shell{max-width:920px;margin:auto;padding:clamp(18px,4vw,30px);border:1px solid #dfe2f0;border-radius:24px;background:linear-gradient(145deg,#101936,#202b5b);color:#fff;box-shadow:0 22px 55px #17234a24}
+    .quest-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}.quest-brand{font:800 22px Outfit,sans-serif;letter-spacing:.5px}.quest-brand span{color:#9c8bff}.quest-chip{padding:8px 12px;border:1px solid #8c7cff66;border-radius:30px;background:#8065ff20;color:#dcd5ff;font-size:10px;font-weight:800;letter-spacing:1px}
+    .quest-setup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quest-field label{display:block;margin-bottom:7px;color:#c8d1f1;font-size:10px;font-weight:800}.quest-field select{width:100%;padding:13px;border:1px solid #ffffff2b;border-radius:10px;background:#172247;color:#fff}
+    .quest-start,.quest-next{margin-top:17px;padding:13px 20px;border:0;border-radius:11px;background:linear-gradient(110deg,#8b72ff,#36a8ed);color:#fff;font-weight:800;box-shadow:0 8px 24px #0003}
+    .quest-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0;color:#bfc9ed;font-size:11px;font-weight:800}.quest-track{height:7px;border-radius:20px;background:#ffffff20;overflow:hidden}.quest-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c83ff,#5bd3ff);transition:width .2s}
+    .quest-question{font:700 20px/1.5 Outfit,sans-serif;margin:23px 0 17px}.quest-option{display:block;width:100%;margin:9px 0;padding:13px 15px;text-align:left;border:1px solid #ffffff26;border-radius:11px;background:#ffffff0c;color:#fff;font-size:13px}.quest-option:disabled{cursor:default;opacity:1}.quest-option.correct{border-color:#5bd69b;background:#1d684a}.quest-option.wrong{border-color:#ff9292;background:#713c50}
+    .quest-feedback{min-height:28px;margin-top:14px;color:#d4ddfb;font-size:12px;line-height:1.7}.quest-result{text-align:center;padding:24px;border:1px solid #ffffff24;border-radius:16px;background:#ffffff0d}.quest-result strong{display:block;margin:9px;font:800 42px Outfit;color:#a99aff}.quest-small{margin-top:12px;color:#b9c4e8;font-size:11px;line-height:1.7}
+    @media(max-width:650px){.quest-setup{grid-template-columns:1fr}.quest-question{font-size:17px}}
+
     /* QUIZ */
     .quiz{max-width:680px;margin:auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:0 14px 40px #1b285015}.quiz-top{display:flex;justify-content:space-between;gap:10px;color:#7058ed;font-size:10px;font-weight:800;margin-bottom:20px}.quiz h3{font-size:20px;margin-bottom:16px}.option{display:block;width:100%;text-align:left;padding:13px 15px;margin:9px 0;border:1px solid var(--line);border-radius:10px;background:#f8f9fd;color:var(--ink);font-size:13px}.option:hover{border-color:#9b8aff;background:#f2efff}.option:disabled{cursor:default}.option.correct{background:#e8f8ef;border-color:#48b77d}.option.wrong{background:#fff0f0;border-color:#e47b7b}#quizResult{font-size:13px;font-weight:700;margin-top:14px}.reset{display:none;margin-top:14px;padding:11px 17px;border-radius:9px;background:#7058ed;color:white;font-weight:700;font-size:12px}
     /* ABOUT / FAQ / FOOTER */
@@ -314,7 +325,7 @@
       <a href="#home" class="brand"><img src="/logo.svg" alt=""><span>YATHARTH LEARNS</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#student-dashboard">Dashboard</a><a href="#about">About</a><a href="#faq">FAQ</a>
+        <a href="#home">Home</a><a href="#classes">Classes</a><a href="#subjects">Subjects</a><a href="#notes">Notes & PDFs</a><a href="#papers">Board Papers</a><a href="#resources">Resources</a><a href="#yatharth-quest">Yatharth Quest</a><a href="#quiz">Quiz</a><a href="#mock-test">Mock Test</a><a href="#daily-practice">Daily Practice</a><a href="#flashcards">Flashcards</a><a href="#study-planner">Study Planner</a><a href="#student-dashboard">Dashboard</a><a href="#about">About</a><a href="#faq">FAQ</a>
       </nav>
       <span class="learner-top" id="learnerTop"><span class="learner-avatar">👤</span><span id="learnerTopName"></span></span><a class="nav-cta" href="#classes">Start Learning ↗</a>
       <button class="install-app-btn" id="installAppButton" type="button" aria-label="Install Yatharth Learns on this device">↓ Install App</button>
@@ -434,7 +445,34 @@
       </div>
       <p class="notice">महत्वपूर्ण: 2020 में नियमित Class 10 बोर्ड परीक्षा सभी विषयों में सामान्य रूप से पूरी नहीं हुई थी। 2015–2025 के हर subject/set का एक ही डाउनलोड पैक अभी इस वेबसाइट पर upload नहीं है। ऊपर दिए गए official archives में उपलब्ध पेपर मिलेंगे; हम subject-wise direct PDF links की सूची आगे जोड़ सकते हैं।</p>
     </div></section>
-\n    <section class="section section-soft" id="quiz"><div class="container">
+\n
+    <section class="section" id="yatharth-quest">
+      <div class="container">
+        <div class="section-head"><div class="kicker">PLAY • PRACTISE • PROGRESS</div><h2>YATHARTH QUEST</h2><p>Your learning challenge arena. Choose a class and subject, answer five questions, and earn points for correct answers.</p></div>
+        <div class="quest-shell">
+          <div class="quest-head"><div class="quest-brand">✦ YATHARTH <span>QUEST</span></div><span class="quest-chip">CHALLENGE MODE</span></div>
+          <div id="questSetup">
+            <div class="quest-setup">
+              <div class="quest-field"><label for="questClass">SELECT CLASS</label><select id="questClass"><option value="9">Class 9</option><option value="10">Class 10</option></select></div>
+              <div class="quest-field"><label for="questSubject">SELECT SUBJECT</label><select id="questSubject"><option value="All">All subjects</option><option value="Science">Science</option><option value="Maths">Mathematics</option><option value="English">English</option><option value="Social Science">Social Science</option></select></div>
+              <div class="quest-field"><label for="questMode">CHALLENGE</label><select id="questMode"><option value="classic">Classic · 5 questions</option><option value="speed">Speed · 10 seconds each</option></select></div>
+            </div>
+            <button class="quest-start" id="questStart" type="button">Start Quest →</button>
+            <p class="quest-small">Best score on this device: <strong id="questBest">0</strong> points. This starter arena contains sample practice questions; more chapter-wise challenges can be added.</p>
+          </div>
+          <div id="questPlay" hidden>
+            <div class="quest-meta"><span id="questLabel">CLASS 9 · ALL SUBJECTS</span><span id="questCount">QUESTION 1 / 5</span><span id="questTimer">⏱ 20s</span><span id="questPoints">0 PTS</span></div>
+            <div class="quest-track"><span id="questProgress"></span></div>
+            <div class="quest-question" id="questQuestion"></div><div id="questOptions"></div>
+            <p class="quest-feedback" id="questFeedback" aria-live="polite"></p>
+            <button class="quest-next" id="questNext" type="button" hidden>Next challenge →</button>
+          </div>
+          <div class="quest-result" id="questResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="quiz"><div class="container">
       <div class="section-head"><div class="kicker">NCERT • CBSE PRACTICE HUB</div><h2>Question Bank & Online Quiz</h2><p>Choose your class, subject and difficulty. Attempt the quiz and check your score with explanations.</p></div>
       <div class="qb-wrap">
         <div class="qb-filters">
@@ -1448,5 +1486,70 @@
     }
   })();
 </script>
+
+<script>
+  // Yatharth Quest: a small, self-contained practice game with local best-score storage.
+  (() => {
+    const $ = id => document.getElementById(id);
+    const bank = [
+      {c:"9",s:"Science",q:"Which organelle is known as the powerhouse of the cell?",o:["Nucleus","Mitochondrion","Ribosome","Vacuole"],a:1,e:"Mitochondria release usable energy during cellular respiration."},
+      {c:"9",s:"Science",q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1,e:"Force is measured in newtons (N)."},
+      {c:"9",s:"Maths",q:"What is the value of (−3)²?",o:["−9","−6","9","6"],a:2,e:"(−3) × (−3) = 9."},
+      {c:"9",s:"English",q:"Which word is a synonym of ‘brave’?",o:["Timid","Courageous","Careless","Silent"],a:1,e:"Courageous means showing bravery."},
+      {c:"9",s:"Social Science",q:"Which is the largest democracy in the world by population?",o:["India","Japan","Canada","France"],a:0,e:"India is the world's largest democracy by population."},
+      {c:"10",s:"Science",q:"What is the chemical formula of washing soda?",o:["NaCl","Na₂CO₃·10H₂O","CaCO₃","NaHCO₃"],a:1,e:"Washing soda is sodium carbonate decahydrate."},
+      {c:"10",s:"Science",q:"Which part of the human eye controls the amount of light entering?",o:["Retina","Iris","Cornea","Optic nerve"],a:1,e:"The iris adjusts pupil size and regulates incoming light."},
+      {c:"10",s:"Maths",q:"The zeros of x² − 5x + 6 are:",o:["1 and 6","−2 and −3","2 and 3","−1 and −6"],a:2,e:"x² − 5x + 6 = (x − 2)(x − 3)."},
+      {c:"10",s:"English",q:"Who wrote ‘A Letter to God’?",o:["Nelson Mandela","G. L. Fuentes","Robert Frost","A. J. Cronin"],a:1,e:"‘A Letter to God’ is by Gregorio López y Fuentes."},
+      {c:"10",s:"Social Science",q:"Which soil is ideal for growing cotton?",o:["Alluvial soil","Black soil","Laterite soil","Arid soil"],a:1,e:"Black soil retains moisture and is suitable for cotton."}
+    ];
+    const KEY="yatharth-quest-best-v1";
+    let run=[],index=0,points=0,answered=false,seconds=20,timer=null;
+    const best=()=>{try{return Number(localStorage.getItem(KEY)||0)||0}catch(_){return 0}};
+    $("questBest").textContent=String(best());
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function show(){
+      answered=false;seconds=$("questMode").value==="speed"?10:20;
+      $("questCount").textContent="QUESTION "+(index+1)+" / "+run.length;
+      $("questTimer").textContent="⏱ "+seconds+"s";
+      $("questPoints").textContent=points+" PTS";
+      $("questProgress").style.width=(index/run.length*100)+"%";
+      const q=run[index];$("questQuestion").textContent=q.q;
+      const opts=$("questOptions");opts.replaceChildren();
+      q.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="quest-option";b.textContent=String.fromCharCode(65+i)+". "+v;b.addEventListener("click",()=>answer(i));opts.appendChild(b);});
+      $("questFeedback").textContent="Choose the correct answer. A correct answer earns 100 points.";
+      $("questNext").hidden=true;
+      stop();timer=setInterval(()=>{seconds--; $("questTimer").textContent="⏱ "+seconds+"s";if(seconds<=0)answer(-1);},1000);
+    }
+    function answer(choice){
+      if(answered)return;answered=true;stop();const q=run[index];
+      [...$("questOptions").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");});
+      if(choice===q.a){points+=100;$("questFeedback").textContent="✓ Correct! +100 points. "+q.e;}
+      else{$("questFeedback").textContent=(choice<0?"Time is up. ":"Not quite. ")+"Correct answer: "+q.o[q.a]+". "+q.e;if(choice>=0)$("questOptions").children[choice].classList.add("wrong");}
+      $("questPoints").textContent=points+" PTS";$("questNext").textContent=index===run.length-1?"View Quest Result":"Next challenge →";$("questNext").hidden=false;
+    }
+    function finish(){
+      stop();const previous=best(),record=points>previous;
+      if(record){try{localStorage.setItem(KEY,String(points))}catch(_){}}
+      $("questPlay").hidden=true;$("questResult").hidden=false;
+      $("questResult").innerHTML="<div>QUEST COMPLETED</div><strong>"+points+" PTS</strong><b>"+(points===run.length*100?"Perfect run! Excellent work.":points>=run.length*60?"Great effort. Keep building your streak!":"Good start. Review the explanations and try again.")+"</b><p class='quest-small'>Correct answers: "+(points/100)+" / "+run.length+" · Best score: "+Math.max(previous,points)+" points"+(record?" · New personal best!":"")+"</p><button class='quest-start' id='questAgain' type='button'>Play again ↻</button>";
+      $("questBest").textContent=String(Math.max(previous,points));
+      $("questAgain").addEventListener("click",start);
+    }
+    function start(){
+      stop();const cl=$("questClass").value,sub=$("questSubject").value;
+      const pool=bank.filter(q=>q.c===cl&&(sub==="All"||q.s===sub));
+      if(!pool.length){$("questFeedback").textContent="No questions available for this selection yet.";return;}
+      const count=Math.min($("questMode").value==="speed"?5:5,pool.length);
+      run=[...pool].sort(()=>Math.random()-.5).slice(0,count);index=0;points=0;
+      $("questLabel").textContent="CLASS "+cl+" · "+(sub==="All"?"ALL SUBJECTS":sub.toUpperCase());
+      $("questSetup").hidden=true;$("questResult").hidden=true;$("questPlay").hidden=false;show();
+    }
+    $("questStart").addEventListener("click",start);
+    $("questNext").addEventListener("click",()=>{if(index<run.length-1){index++;show()}else finish()});
+    window.addEventListener("pagehide",stop);
+  })();
+</script>
+
 </body>
 </html>
