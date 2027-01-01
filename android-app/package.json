@@ -3,15 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "main": "expo/AppEntry",
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "web": "expo start --web"
-  },
+  "scripts": {"start":"expo start","android":"expo start --android","web":"expo start --web"},
   "dependencies": {
-    "expo": "~54.0.0",
-    "react": "19.1.0",
-    "react-native": "0.81.4",
-    "expo-status-bar": "~3.0.8"
+    "expo":"~54.0.0",
+    "expo-speech":"~14.0.7",
+    "expo-speech-recognition":"^3.1.0",
+    "react":"19.1.0",
+    "react-native":"0.81.4",
+    "expo-status-bar":"~3.0.8"
   }
 }
