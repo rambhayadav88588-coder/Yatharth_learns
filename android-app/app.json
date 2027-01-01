@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Yatharth AI Assistant",
+    "slug": "yatharth-ai-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "yatharthai",
+    "android": {
+      "package": "com.yatharthlearns.aiassistant",
+      "adaptiveIcon": {
+        "backgroundColor": "#081226"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#081226"
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
