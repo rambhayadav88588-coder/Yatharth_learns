@@ -1,24 +1,13 @@
 {
   "expo": {
-    "name": "Yatharth AI Assistant",
-    "slug": "yatharth-ai-assistant",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "scheme": "yatharthai",
-    "android": {
-      "package": "com.yatharthlearns.aiassistant",
-      "adaptiveIcon": {
-        "backgroundColor": "#081226"
-      }
-    },
-    "splash": {
-      "backgroundColor": "#081226"
-    },
-    "extra": {
-      "eas": {
-        "projectId": ""
-      }
-    }
+    "name":"Yatharth AI Assistant",
+    "slug":"yatharth-ai-assistant",
+    "version":"1.0.0",
+    "orientation":"portrait",
+    "userInterfaceStyle":"dark",
+    "scheme":"yatharthai",
+    "plugins":[["expo-speech-recognition",{"microphonePermission":"Yatharth AI को आपके सवाल सुनने के लिए microphone access चाहिए।","speechRecognitionPermission":"Yatharth AI आपकी आवाज़ को text में बदलने के लिए speech recognition का उपयोग करता है।"}]],
+    "android":{"package":"com.yatharthlearns.aiassistant","permissions":["RECORD_AUDIO"]},
+    "splash":{"backgroundColor":"#081226"}
   }
 }
